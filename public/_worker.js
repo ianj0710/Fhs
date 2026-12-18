@@ -35,7 +35,7 @@ if(teacher&&op==='go'&&Number.isInteger(step)&&step>=0&&step<18){
 if(!teacher&&op==='join')await q("INSERT OR IGNORE INTO entries VALUES(?,?,'join','1')",code,id).run()
 const save=(uid,t,v)=>q('INSERT OR REPLACE INTO entries VALUES(?,?,?,?)',code,uid,t,JSON.stringify(v)).run()
 const option=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max
-if(teacher&&op==='reveal'&&r.step===16&&option(val,3))await save('board','reveal',val)
+if(teacher&&op==='reveal'&&r.step===16&&option(val,4))await save('board','reveal',val)
 if(teacher&&op==='case'&&r.step===13&&option(val,1))await save('board','case',val)
 if(!teacher&&op==='send'){
  if(r.step!==step)return err('Activity has changed')
@@ -54,6 +54,9 @@ if(!teacher&&op==='send'){
   const current=await q("SELECT val FROM entries WHERE code=? AND uid='board' AND task='case'",code).first()
   if(task!=='13-'+(current?.val||'0')||!option(val,2))return err('Activity has changed')
   name=task
+ }else if(step===16){
+  const reveal=await q("SELECT val FROM entries WHERE code=? AND uid='board' AND task='reveal'",code).first()
+  if(Number(reveal?.val)!==4||!option(val,2))return err('Choose an option while voting is open.')
  }else if(step===15||step===17){
   const bounds=step===15?[2,2,4,4,4,2,2]:[2,2,2]
   if(!Array.isArray(val)||val.length!==bounds.length||!bounds.every((m,i)=>option(val[i],m)))return err('Complete each answer first.')

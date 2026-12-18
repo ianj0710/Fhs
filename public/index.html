@@ -68,6 +68,11 @@ main:has(.shelves) .prompt{padding:1.4vh 2vw;font-size:clamp(19px,1.8vw,32px)}
 .shelf figure{font-size:clamp(10px,2.7vw,15px);padding:2px;overflow-wrap:anywhere}
 .shelf svg{height:13vw}
 }
+.quizChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.quizChoices>*{font-size:clamp(19px,2vw,32px);border-radius:18px;font-weight:bold;text-align:center;padding:16px;display:grid;place-items:center}
+.quizChoices strong{font-size:1.5em}
+main:has(.quizChoices){gap:clamp(12px,2vh,24px)}
+@media(max-width:760px){.quizChoices{grid-template-columns:1fr;gap:8px}.quizChoices>*{padding:10px;display:flex;justify-content:space-evenly;align-items:center}}
 </style>
 <header><div class=logo><i>✳</i>Sketch Lab</div><div id=status class=row></div></header><main id=stage></main><footer id=nav hidden style="display:none"></footer><div id=notice role=status></div><dialog id=pop></dialog>
 <script>
@@ -190,9 +195,9 @@ const notes=[
 '15–16 min • Read the fictional report aloud. Ask how a mistake about a person differs from a mistake about a drawing.',
 '16–19 min • Ask for partner talk before voting. Use Next case for the second vote. Draw out whose perspective is missing.',
 '19–21 min • Rehearse “I would let AI … because … but a person should …”. Link to ethical, informed citizens.',
-'21–23 min • Allow independent thinking. Optional word bank and oral rehearsal. Keep this screen open until pupils submit.',
-'23–24 min • Ask for volunteers before each reveal. Discuss wrong answers without naming pupils. Ask what evidence would change a decision.',
-'24–25 min • Compare confidence with answers. Ask for one justified decision. Close the room when finished.'
+'21–23 min • Ask everyone to submit the gaps, then prepare a reason for the quiz decision. They can use the word bank or rehearse aloud.',
+'23–24 min • Reveal Evaluate and give 10 seconds of silence. Open the vote. Everyone explains to a partner. Show results and invite two different views. Ask what happened in our test that supports each view. Any choice can be justified.',
+'24–25 min • Compare confidence with answers. Ask if anyone changed their mind after hearing a partner. Close the room when finished.'
 ]
 let draft=[],ratings=[],showAnswer=false,sending=false
 const phase=()=>step<4?0:step<12?1:2
@@ -334,9 +339,22 @@ const fields=[
  ['Machine learning uses',bank,3],
  ['Our model looks for',bank,1],
  ['It uses the closest match to make a',bank,2],
- ['A benefit of an AI quiz is',['a guaranteed better grade','perfect results','quick feedback'],2],
- ['A risk of a team selector is',['checking too many opinions','missing important information','having a coach present'],1]]
-const prompts=['Where have you used this feature?','What did our model compare?','Which decision needs a human check?']
+ ['Our AI can',['always get it right','read our minds','give quick feedback'],2],
+ ['Our AI might',['ask why we drew it','mix up similar shapes','know what we meant'],1]]
+const prompts=['Where have you used this feature?','What did our model compare?']
+const quizQuestion='You’re asked to draw food. You draw an orange. Our AI says “Sport”. Who should decide if you get the point?'
+function evaluateQuiz(level,answers){
+ const open=level===4,ballots=votes(16),choice=ballots[0]?.v
+ const choices=['AI alone','AI with a teacher checking','A teacher alone']
+ const instructions=open?'Everyone votes. Then take turns telling your partner why. Use one example from our test.':'Think quietly for 10 seconds. Everyone will vote and explain their choice.'
+ const cards=choices.map((label,i)=>{
+  if(!key&&open)return `<button aria-pressed="${choice===i}" class="${choice===i?'on':''}" onclick="send(${i})">${label}${choice===i?' ✓':''}</button>`
+  return `<div class="choice tint${i}">${label}${key&&open&&showAnswer?'<strong>'+tally(16,i)+'</strong>':''}</div>`
+ }).join('')
+ const control=key?(open?`<b>${ballots.length} / ${votes('join').length} voted</b><button class=purple onclick="showAnswer=!showAnswer;render()">${showAnswer?'Hide':'Show'} results</button>`:'')+`<button onclick="showAnswer=false;sync('reveal',{val:0})">Hide answers</button>`:open?'<b role=status>'+(choice===undefined?'Choose one answer above.':'Vote saved. Be ready to share your reason with the class.')+'</b>':''
+ return (open?'<div>'+tag(2)+'</div>':answers)+title('Who should award the point?')+'<p>You’re asked to draw food. You draw an orange. Our AI says “Sport”.</p>'+'<p>'+instructions+'</p><div class="quizChoices">'+cards+'</div>'+promptBox('“I’d choose … because … In our test, I noticed …”')+'<div class=row>'+control+'</div>'
+}
+
 function gapPage(){
  const review=step===16,answered=votes(15),mine=answered[0]?.v,level=boardValue('reveal')
  if(!key&&!review&&mine&&draft.length===0)draft=mine.slice()
@@ -348,12 +366,14 @@ function gapPage(){
   return `<strong class=answer>${items[right]}</strong> <span class=mark>${result}</span>`
  }
  const group=(i,body)=>`<section class="gap tint${i}">${tag(i)}<div>${body}</div></section>`
+ const evaluation=group(2,`Our AI can ${word(5)}, but it might ${word(6)}.`)
+ if(review&&level>=3)return evaluateQuiz(level,evaluation)
  return `<div class="row spread"><h2>${review?'What have we learnt?':'Complete the gaps'}</h2>${key?'<b>'+answered.length+' / '+votes('join').length+' submitted</b>':''}</div>`+
  group(0,`AI stands for ${word(0)}. One example of AI is ${word(1)}.`)+
  group(1,`Machine learning uses ${word(2)}. Our model looks for ${word(3)} to make a ${word(4)}.`)+
- group(2,`An AI quiz can give ${word(5)}. A risk of using AI to pick a team is ${word(6)}.`)+
+ evaluation+
  (review?(level?promptBox(prompts[level-1]):'<p>Who would like to explain the first answer?</p>')+(key?`<div class=row>${level?'<button onclick="sync(\'reveal\',{val:0})">Hide answers</button>':''}${level<3?`<button class=purple onclick="sync('reveal',{val:${level+1}})">Reveal · ${goals[level][0]}</button>`:''}</div>`:''):
- (key?'':`<div class="row spread"><details><summary>Word bank</summary>${bank.join(' • ')}</details><button class=purple onclick="submitGaps()">${mine?'Update':'Submit'} answers</button></div>${mine?'<p>✓ Answers submitted</p>':''}`)+promptBox('Would you trust AI to choose the team? Give a reason.'))
+ (key?'':`<div class="row spread"><details><summary>Word bank</summary>${bank.join(' • ')}</details><button class=purple onclick="submitGaps()">${mine?'Update':'Submit'} answers</button></div>${mine?'<p>✓ Answers submitted</p>':''}`)+promptBox('<b>Drawing quiz · Think after you submit.</b> '+quizQuestion+'<br>Choose AI, a teacher or both. Be ready to explain why.'))
 }
 function submitGaps(){if(!fields.every((_,i)=>draft[i]!==undefined))return say('Choose an answer for each gap.');send(draft)}
 function content(){
@@ -381,7 +401,7 @@ function render(){
  pad()
  if(key){
  nav.style.display='flex'
- nav.innerHTML=`<button ${step?'':'disabled'} onclick="${step===4&&demoStage?'demoMove('+(demoStage-1)+')':'go('+(step-1)+')'}">← Back</button><div class=row><select aria-label="Choose slide" onchange="go(+this.value)">${titles.map((t,i)=>`<option value="${i}" ${i===step?'selected':''}>${i+1} / 18 · ${t}</option>`).join('')}</select><button onclick="note()">Notes</button></div><button class=lime onclick="${step===11&&!showAnswer?'showAnswer=true;render()':step===4&&demoStage<3?'demoMove('+(demoStage+1)+')':step===17?'end()':step===13&&!boardValue('case')?"sync('case',{val:1})":'go('+ (step+1)+')'}">${step===11&&!showAnswer?'Reveal class scores':step===4&&demoStage<3?demoActions[demoStage]:step===13&&!boardValue('case')?'Next case':next[step]} →</button>`
+ nav.innerHTML=`<button ${step?'':'disabled'} onclick="${step===4&&demoStage?'demoMove('+(demoStage-1)+')':'go('+(step-1)+')'}">← Back</button><div class=row><select aria-label="Choose slide" onchange="go(+this.value)">${titles.map((t,i)=>`<option value="${i}" ${i===step?'selected':''}>${i+1} / 18 · ${t}</option>`).join('')}</select><button onclick="note()">Notes</button></div><button class=lime onclick="${step===16&&boardValue('reveal')===3?"showAnswer=false;sync('reveal',{val:4})":step===11&&!showAnswer?'showAnswer=true;render()':step===4&&demoStage<3?'demoMove('+(demoStage+1)+')':step===17?'end()':step===13&&!boardValue('case')?"sync('case',{val:1})":'go('+ (step+1)+')'}">${step===16&&boardValue('reveal')===3?'Open vote':step===11&&!showAnswer?'Reveal class scores':step===4&&demoStage<3?demoActions[demoStage]:step===13&&!boardValue('case')?'Next case':next[step]} →</button>`
  }}
 if(code&&!/^\d{6}$/.test(code))code=''
 if(code){stage.innerHTML='<h2>Connecting…</h2>';sync(key?'poll':'join')}else home()

@@ -87,3 +87,27 @@ test('pupil retests the saved sketch with 15 additional labelled examples',()=>{
  assert.match(stage.innerHTML,/Before.*0 of 1 matched.*After.*1 of 1 matched/)
  `,{assert,document,sessionStorage:{uid:'test'},location:{search:'',origin:'https://example.org'},URLSearchParams,setInterval(){}})
 })
+
+test('evaluation gives thinking time before an individual vote and partner explanation',()=>{
+ const script=readFileSync(new URL('../public/index.html',import.meta.url),'utf8').split('<script>')[1].split('</script>')[0]
+ const elements={}
+ const document={querySelector:()=>null,getElementById:id=>id==='pad'?null:(elements[id]??={style:{}})}
+ runInNewContext(script+`
+ step=16;key='teacher';data=[{t:'reveal',v:3}];render()
+ assert.match(stage.innerHTML,/10 seconds/)
+ assert.match(stage.innerHTML,/mix up similar shapes/)
+ assert.match(nav.innerHTML,/Open vote/)
+ key='';render()
+ assert.doesNotMatch(stage.innerHTML,/aria-pressed/)
+ data[0].v=4;render()
+ assert.equal(stage.innerHTML.match(/aria-pressed/g).length,3)
+ assert.match(stage.innerHTML,/partner/)
+ data.push({t:'16',v:1});render()
+ assert.match(stage.innerHTML,/Vote saved/)
+ key='teacher';render()
+ assert.match(stage.innerHTML,/Show results/)
+ assert.doesNotMatch(stage.innerHTML,/checking<strong>/)
+ showAnswer=true;render()
+ assert.match(stage.innerHTML,/checking<strong>1/)
+ `,{assert,document,sessionStorage:{uid:'test'},location:{search:'',origin:'https://example.org'},URLSearchParams,setInterval(){}})
+})

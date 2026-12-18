@@ -68,6 +68,12 @@ test('room permissions, complete lesson sequence, submissions and deletion',asyn
   }else if(step===16){
    await call({...teacher,op:'reveal',val:2})
    assert.equal((await call({...pupil,op:'poll'})).data.find(x=>x.t==='reveal').v,2)
+   await call({...teacher,op:'reveal',val:3})
+   assert.ok((await send(step,1)).error)
+   await call({...teacher,op:'reveal',val:4})
+   assert.ok((await send(step,3)).error)
+   await send(step,0);await send(step,2)
+   assert.deepEqual((await board()).data.filter(x=>x.t==='16').map(x=>x.v),[2])
   }else if(step===17){
    assert.ok(!(await send(step,[2,1,0])).error)
   }else if(step===0){
