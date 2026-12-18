@@ -76,6 +76,14 @@ test('room permissions, complete lesson sequence, submissions and deletion',asyn
    assert.deepEqual((await board()).data.filter(x=>x.t==='16').map(x=>x.v),[2])
   }else if(step===17){
    assert.ok(!(await send(step,[2,1,0])).error)
+   await call({...pupil,op:'stretch',val:1})
+   assert.ok(!(await board()).data.some(x=>x.t==='stretch'))
+   for(const val of [1,0]){
+    await call({...teacher,op:'stretch',val})
+    const rows=(await call({...pupil,op:'poll',cacheStep:17})).data
+    assert.equal(rows.find(x=>x.t==='stretch').v,val)
+    assert.deepEqual(rows.find(x=>x.t==='17').v,[2,1,0])
+   }
   }else if(step===0){
    await send(step,0);await send(step,1)
    assert.deepEqual((await board()).data.filter(row=>row.t==='0').map(row=>row.v),[1])

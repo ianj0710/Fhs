@@ -63,6 +63,8 @@ test('teacher and pupil can display all slides including the 2035 bulletin',()=>
  assert.equal(screens[15].pupil.match(/<select/g).length,7)
  assert.match(screens[16].teacher,/Reveal · Identify/)
  assert.match(screens[17].pupil,/Send confidence/)
+ assert.match(screens[17].teacher,/Reveal final stretch/)
+ assert.doesNotMatch(screens[17].pupil,/95 out of 100/)
 })
 
 test('pupil retests the saved sketch with 15 additional labelled examples',()=>{
@@ -109,5 +111,11 @@ test('evaluation gives thinking time before an individual vote and partner expla
  assert.doesNotMatch(stage.innerHTML,/checking<strong>/)
  showAnswer=true;render()
  assert.match(stage.innerHTML,/checking<strong>1/)
+ step=17;data=[{t:'stretch',v:1}];render()
+ assert.match(stage.innerHTML,/Back to confidence check/)
+ key='';render()
+ assert.match(stage.innerHTML,/95 out of 100/)
+ assert.match(stage.innerHTML,/tell your partner/)
+ assert.doesNotMatch(stage.innerHTML,/Back to confidence check/)
  `,{assert,document,sessionStorage:{uid:'test'},location:{search:'',origin:'https://example.org'},URLSearchParams,setInterval(){}})
 })

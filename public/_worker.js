@@ -26,7 +26,7 @@ if(!r)return err('Room closed or code incorrect')
 let teacher=r.secret===key
 if(key&&!teacher)return err('Room closed or code incorrect')
 // During most pupil activities the display only changes on a new slide or a submission.
-if(!teacher&&op==='poll'&&body.cacheStep===r.step&&![13,16].includes(r.step))return json({unchanged:true})
+if(!teacher&&op==='poll'&&body.cacheStep===r.step&&![13,16,17].includes(r.step))return json({unchanged:true})
 if(teacher&&op==='close'){await db.batch([q('DELETE FROM entries WHERE code=?',code),q('DELETE FROM rooms WHERE code=?',code)]);return json({closed:true})}
 if(teacher&&op==='go'&&Number.isInteger(step)&&step>=0&&step<18){
  await q('UPDATE rooms SET step=? WHERE code=?',step,code).run()
@@ -35,6 +35,7 @@ if(teacher&&op==='go'&&Number.isInteger(step)&&step>=0&&step<18){
 if(!teacher&&op==='join')await q("INSERT OR IGNORE INTO entries VALUES(?,?,'join','1')",code,id).run()
 const save=(uid,t,v)=>q('INSERT OR REPLACE INTO entries VALUES(?,?,?,?)',code,uid,t,JSON.stringify(v)).run()
 const option=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max
+if(teacher&&op==='stretch'&&r.step===17&&option(val,1))await save('board','stretch',val)
 if(teacher&&op==='reveal'&&r.step===16&&option(val,4))await save('board','reveal',val)
 if(teacher&&op==='case'&&r.step===13&&option(val,1))await save('board','case',val)
 if(!teacher&&op==='send'){

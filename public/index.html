@@ -197,7 +197,7 @@ const notes=[
 '19–21 min • Rehearse “I would let AI … because … but a person should …”. Link to ethical, informed citizens.',
 '21–23 min • Ask everyone to submit the gaps, then prepare a reason for the quiz decision. They can use the word bank or rehearse aloud.',
 '23–24 min • Reveal Evaluate and give 10 seconds of silence. Open the vote. Everyone explains to a partner. Show results and invite two different views. Ask what happened in our test that supports each view. Any choice can be justified.',
-'24–25 min • Compare confidence with answers. Ask if anyone changed their mind after hearing a partner. Close the room when finished.'
+'24–25 min • After the confidence check, reveal the fictional quiz result. Give everyone 10 seconds. Ask for a reason and a check. A high class score can hide repeated mistakes for one pupil. Ask how many drawings each pupil submitted, whether their drawing style was represented and how a pupil could challenge a lost point. Accept either decision with evidence.'
 ]
 let draft=[],ratings=[],showAnswer=false,sending=false
 const phase=()=>step<4?0:step<12?1:2
@@ -248,7 +248,12 @@ function explain(){
 function goalSlide(){
  const end=step===17, options=['Confident','Nearly there','Need help']
  const submitted=votes(17)
- return title(question)+goals.map(([name,text],i)=>`<div class=goal>${tag(i)}<p>${text}</p>${!end?'':key?`<div class=summary>${options.map((o,j)=>`<span>${o} <b>${submitted.filter(x=>x.v[i]===j).length}</b></span>`).join('')}</div>`:`<div class=row>${options.map((o,j)=>`<button aria-pressed="${ratings[i]===j}" class="${ratings[i]===j?'on':''}" onclick="ratings[${i}]=${j};render()">${o}</button>`).join('')}</div>`}</div>`).join('')+(end?key?promptBox('Which example from today changed or strengthened your view?'):`<button class=purple ${goals.every((_,i)=>ratings[i]!==undefined)?'':'disabled'} onclick="send(ratings)">${submitted.length?'Update':'Send'} confidence</button>${submitted.length?'<p>✓ Response recorded</p>':''}`:'<p>Use your drawings as evidence when you decide.</p>')
+ if(end&&boardValue('stretch'))return '<div><span class=tag>Final stretch · Imagine this</span></div>'+title('95 out of 100 correct. Is that fair?')+
+ '<p>In the drawing quiz, the AI makes five mistakes. All five cost the same pupil a point.</p>'+
+ promptBox('Would you change who awards the points? Explain why and suggest one thing the school should check.')+
+ '<p><b>Everyone</b> · Think for 10 seconds. Then tell your partner.</p>'+
+ (key?`<div><button onclick="sync('stretch',{val:0})">← Back to confidence check</button></div>`:'<p>“I’d keep / change my choice because … I’d check …”</p>')
+ return title(question)+goals.map(([name,text],i)=>`<div class=goal>${tag(i)}<p>${text}</p>${!end?'':key?`<div class=summary>${options.map((o,j)=>`<span>${o} <b>${submitted.filter(x=>x.v[i]===j).length}</b></span>`).join('')}</div>`:`<div class=row>${options.map((o,j)=>`<button aria-pressed="${ratings[i]===j}" class="${ratings[i]===j?'on':''}" onclick="ratings[${i}]=${j};render()">${o}</button>`).join('')}</div>`}</div>`).join('')+(end?key?promptBox('Which example from today changed or strengthened your view?')+`<div><button class=purple onclick="sync('stretch',{val:1})">Reveal final stretch →</button></div>`:`<button class=purple ${goals.every((_,i)=>ratings[i]!==undefined)?'':'disabled'} onclick="send(ratings)">${submitted.length?'Update':'Send'} confidence</button>${submitted.length?'<p>✓ Response recorded</p>':''}`:'<p>Use your drawings as evidence when you decide.</p>')
 }
 const first=()=>data.filter(x=>x.t.startsWith('6-'))
 
