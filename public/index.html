@@ -23,6 +23,36 @@ p{font-size:clamp(19px,min(2.25vw,3.75vh),34px);line-height:1.34}
 .answer{border-bottom:2px solid currentColor}.mark{font-weight:bold;font-size:16px;color:#36315a}.blank{letter-spacing:.08em}
 #notice{max-width:92vw;width:max-content}footer button,footer select{font-size:16px;padding:10px 14px}
 @media(max-width:760px){.goal,.gap{grid-template-columns:1fr;gap:8px}.goal .row,.goal .summary{grid-column:1}footer{gap:12px}footer .row{order:3}footer select{max-width:58vw}.row button{font-size:16px}header small{display:none}.hero h1{font-size:40px}.gap select{display:block;width:100%;margin:4px 0}main{min-height:0}h1{font-size:36px}}
+.mlBoard{display:grid;gap:clamp(14px,3vh,30px)}
+.mlBoard p,.mlBoard h2{margin:0}
+.mlSet,.mlStrip{display:flex;gap:1.2vw;justify-content:center;text-align:center}
+.mlSet{gap:4vw}
+.mlSet b{display:block;margin-bottom:9px;font-size:clamp(17px,1.7vw,28px)}
+.mlCard{width:min(19vw,30vh);border:3px solid transparent;border-radius:20px;background:#ebe7ff;padding:6px 0 12px;font-size:clamp(16px,2vw,32px)}
+.mlCard:nth-child(2){background:#d8f4ec}.mlCard:nth-child(3){background:#ffe9ce}
+.mlNew .mlCard{background:white;border:3px dashed #694eda}
+.mlCard svg{display:block;margin:auto;width:84%;height:min(16vw,23vh)}
+.mlCard strong{display:block}
+.mlSet .mlHit{border:3px solid var(--ink);box-shadow:0 4px var(--ink);background:var(--lime)}
+.mlBoard .row{background:#251d4b;color:white;padding:14px 22px;border-radius:18px}
+.mlBoard button{color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){
+.ml0 polyline,.ml2 .mlNew polyline{stroke-dasharray:1;animation:mlDraw .85s var(--delay) ease-out both}
+.ml1 strong,.ml3 .mlHit{animation:mlPop .38s var(--delay) ease-out both}
+@keyframes mlDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mlPop{from{transform:translateY(-8px);opacity:.3}to{transform:translateY(0);opacity:1}}
+}
+@media(max-width:760px){
+.mlSet{flex-direction:column;align-items:center;gap:14px}
+.mlCard{width:29vw;font-size:clamp(13px,4vw,19px);border-radius:14px}
+.mlCard svg{height:min(22vw,15vh)}
+.mlBoard .row{padding:12px}.mlBoard h2{font-size:21px}
+}
+@media(min-width:761px) and (max-height:850px){
+ main:has(.mlBoard){gap:1.2vh;padding:1vh 0}
+ .mlBoard{gap:1.5vh}.mlBoard p,.mlBoard h2{font-size:clamp(20px,3.4vh,28px)}
+ .mlCard svg{height:19vh}.mlBoard .row{padding:9px 16px}
+}
 </style>
 <header><div class=logo><i>✳</i>Sketch Lab</div><div id=status class=row></div></header><main id=stage></main><footer id=nav hidden style="display:none"></footer><div id=notice role=status></div><dialog id=pop></dialog>
 <script>
@@ -72,7 +102,7 @@ let x=await call(op,more);if(e!==epoch)return
 if(x.closed)return leave()
 if(x.unchanged)return
 const changed=step!==x.step
-if(changed){showAnswer=false;draft=[];ratings=[];window.scrollTo(0,0);lines=[];cat=0;galleryHidden=true;pop.close()}
+if(changed){demoStage=0;showAnswer=false;draft=[];ratings=[];window.scrollTo(0,0);lines=[];cat=0;galleryHidden=true;pop.close()}
 step=x.step;data=x.data
 if(changed&&step===17&&votes(17).length)ratings=votes(17)[0].v.slice()
 const signature=JSON.stringify(x)
@@ -126,7 +156,7 @@ c.onpointerdown=e=>{if(e.isPrimary){c.setPointerCapture(e.pointerId);lines.push(
 function copyLink(){if(navigator.clipboard)navigator.clipboard.writeText(link()).then(()=>say('Link copied'),()=>prompt('Copy link',link()));else prompt('Copy link',link())}
 const order=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]
 const titles=['Arrival','Our question','What is AI?','Emerging technology','How machines learn','Model a sketch','Train','Inspect the data','Test','Explain the errors','Improve','Compare results','News 2035','School decisions','Weigh the evidence','Complete the gaps','Discuss answers','Review objectives']
-const next=['Our question','What is AI?','Explore change','How AI learns','Show an example','Open drawing','Inspect the data','Open test','Discuss results','Open round two','Compare scores','Go live','Open decisions','Weigh the evidence','Open gap-fill','Review answers','Revisit goals','End lesson']
+const next=['Our question','What is AI?','Explore change','How AI learns','Your turn','Open drawing','Inspect the data','Open test','Discuss results','Open round two','Compare scores','Go live','Open decisions','Weigh the evidence','Open gap-fill','Review answers','Revisit goals','End lesson']
 const goals=[['Identify','I can name a use of AI and say what it does.'],['Explain','I can explain how a model learns from examples.'],['Evaluate','I can give a benefit and a risk, then justify my decision.']]
 const question='How does AI learn, and can we trust it?'
 const notes=[
@@ -134,7 +164,7 @@ const notes=[
 '3 min • Read each goal. Ask partners to explain “trust” in their own words.',
 '3–4 min • Give thinking time. Pressing play follows a command. A recommendation is a prediction.',
 '4–5 min • AI has existed for decades. Emerging uses create new choices. Tomorrow is a possibility, not a fact.',
-'5–6 min • Data means information. Say “example”, “label” and “prediction” together. The model stores examples and compares shapes.',
+'5–6 min • Name each sketch. Add labels, then show the new drawing. Take a vote before revealing the prediction. Ask which lines match and what else the shape could be.',
 '6–7 min • Model a quick sketch with the class. Reveal the label. Invite three groups to start on different categories.',
 '7–9 min • Allow 60–90 seconds. Encourage several different objects. No writing or personal information. Hide the gallery until ready.',
 '9 min • Which label is underrepresented? Have we drawn too many examples of one thing? Connect to data and computational thinking.',
@@ -158,11 +188,36 @@ const tile=(a,b,i=0)=>`<article class="tile tint${i}"><h2>${a}</h2><p>${b}</p></
 const grid=(...items)=>'<div class=grid>'+items.join('')+'</div>'
 const aside=(s,btn='Reveal')=>showAnswer?promptBox(s):`<div><button onclick="showAnswer=true;render()">${btn} ↓</button></div>`
 const hold=()=>`<section class=focus35><span class=tag>Sketch Lab</span><h1>Eyes on the board</h1><p lang=cy>Edrychwch ar y bwrdd.</p><div class=listen>Your next task will open here.</div></section>`
+let demoStage=0
+const demoActions=['Add labels','Try a new drawing','Reveal prediction']
+function demoMove(n){
+ demoStage=n
+ render()
+ nav.querySelector('.lime').focus({preventScroll:true})
+}
+function learningDemo(){
+ const ring=(x,y,r,h=r)=>Array.from({length:33},(_,i)=>[Math.round(x+r*Math.cos(i*Math.PI/16)),Math.round(y+h*Math.sin(i*Math.PI/16))]).flat()
+ const examples=[
+  [[35,60,64,44,95,35,127,31,163,35,193,45,221,61,139,225,35,60],[48,81,76,65,99,59,127,55,157,58,183,67,210,82],ring(101,99,14),ring(160,91,12),ring(133,148,14)],
+  [[33,166,26,159,27,74,36,59,50,54,192,54,208,61,230,115,230,161,219,166,204,166],[155,166,97,166],[48,73,47,116,226,116],[93,73,94,115],[142,73,142,115],[184,74,184,115],[49,73,205,73],ring(73,170,23),ring(180,170,23)],
+  [ring(128,128,96),[32,128,224,128],[128,32,128,224],[63,58,84,89,91,126,84,167,63,198],[193,58,172,89,165,126,172,167,193,198]]
+ ]
+ const test=[ring(127,128,91,97),[37,134,217,122],[120,32,134,224],[61,62,81,89,91,125,86,161,72,203],[185,56,168,90,162,127,176,168,195,192]]
+ const match=demoStage===3?guess(test,examples.map((p,i)=>({i,f:feature(p)}))).i:-1
+ const questions=['What do these drawings show?','What else could we draw for Sport?','Which label will the model choose?','Why did it choose '+cats[match]+'?']
+ const captions=['In machine learning, a model learns from examples. Here, our examples are drawings.','We give each drawing a label. Our model stores the drawing and its label together.','Our model compares the new drawing with the examples. Look for similar lines.','The model uses the label of the closest match. Could the sketch be a round window?']
+ function card(p,i,name,label,highlight){
+  return '<div class="mlCard '+(highlight?'mlHit':'')+'" style="--delay:'+i*100+'ms"><div role="img" aria-label="'+name+'">'+svg(p).replaceAll('<polyline','<polyline pathLength="1"')+'</div><strong>'+label+'</strong></div>'
+ }
+ const cards=examples.map((p,i)=>card(p,i,['Pizza slice','Bus','Basketball'][i],demoStage?cats[i]:'Example '+(i+1),i===match)).join('')
+ const fresh=demoStage<2?'':'<div class="mlNew">'+card(test,3,'A new round sketch with crossing lines',match<0?'?':cats[match],match>=0)+'</div>'
+ return title('How does a machine learn?')+'<section class="mlBoard ml'+demoStage+'" aria-live="polite"><p>'+captions[demoStage]+'</p><div class="mlSet"><div><b>Training examples</b><div class="mlStrip">'+cards+'</div></div>'+(fresh?'<div><b>'+(match<0?'New drawing':'Prediction')+'</b>'+fresh+'</div>':'')+'</div><div class="row spread"><h2>'+questions[demoStage]+'</h2>'+(match<0?'':'<button onclick="demoMove(0)">↻ Replay</button>')+'</div></section>'
+}
 function explain(){
  switch(step){
  case 2:return title('Which part uses AI?')+grid(tile('▶ &nbsp; Press play','The app plays the song you chose.'),tile('♫ &nbsp; Made for you','The app predicts a song you might like.',1))+aside('Artificial intelligence (AI) helps computers do tasks such as spotting patterns and making predictions. A music app can use your listening history to recommend a song.','What is AI?')
  case 3:return title('What makes AI an emerging technology?')+grid(tile('In the past','A computer could recognise spoken words.'),tile('Today','AI can create speech that sounds like a real person.',1),tile('Tomorrow?','Could an AI tutor teach every pupil in their own language?',2))+promptBox('AI has been around for years. Its abilities and the ways we use it are still changing quickly.')
- case 4:return title('How does a machine learn?')+'<p>Machine learning is a way to build AI using examples.</p>'+grid(tile('1 &nbsp; Example','A drawing gives the model information, or data.'),tile('2 &nbsp; Label','A category tells the model what the drawing represents.',1),tile('3 &nbsp; Prediction','Our model finds the closest drawing and uses its label.',2))+promptBox('How could two different objects look the same?')
+ case 4:return learningDemo()
  case 5:return title('Which label would you choose?')+`<div class="grid demo"><div class=sketch>${svg([[126,37,66,57,34,112,32,175,65,220,110,232,150,230,199,206,220,153,216,98,175,53,126,37],[125,38,136,15,159,8,178,15,156,35,125,38],[86,91,77,102],[65,132,61,152]])}</div><div class=stack><p>Food &nbsp; / &nbsp; Transport &nbsp; / &nbsp; Sport</p>${aside('Food. I drew an orange. My drawing and its label make one training example.','Show my label')}</div></div>`+promptBox('If every food drawing is an orange, how might the model recognise a banana?')
  case 7:return title('What have we taught our model?')+counts(first())+promptBox('Which objects are missing? Predict what the model will find difficult.')+'<p>Now draw something new. We’ll keep these test pictures separate.</p>'
  case 9:return title('Why might the model get it wrong?')+scoreBox('First test',first(),tests())+grid(tile('Shape','An orange and a football can both look like a circle.'),tile('Training data','If most examples are footballs, what might happen?',1))+promptBox('What could we add to make the next round fairer?')
@@ -276,7 +331,7 @@ function render(){
  pad()
  if(key){
  nav.style.display='flex'
- nav.innerHTML=`<button ${step?'':'disabled'} onclick="go(${step-1})">← Back</button><div class=row><select aria-label="Choose slide" onchange="go(+this.value)">${titles.map((t,i)=>`<option value="${i}" ${i===step?'selected':''}>${i+1} / 18 · ${t}</option>`).join('')}</select><button onclick="note()">Notes</button></div><button class=lime onclick="${step===17?'end()':step===13&&!boardValue('case')?"sync('case',{val:1})":'go('+ (step+1)+')'}">${step===13&&!boardValue('case')?'Next case':next[step]} →</button>`
+ nav.innerHTML=`<button ${step?'':'disabled'} onclick="${step===4&&demoStage?'demoMove('+(demoStage-1)+')':'go('+(step-1)+')'}">← Back</button><div class=row><select aria-label="Choose slide" onchange="go(+this.value)">${titles.map((t,i)=>`<option value="${i}" ${i===step?'selected':''}>${i+1} / 18 · ${t}</option>`).join('')}</select><button onclick="note()">Notes</button></div><button class=lime onclick="${step===4&&demoStage<3?'demoMove('+(demoStage+1)+')':step===17?'end()':step===13&&!boardValue('case')?"sync('case',{val:1})":'go('+ (step+1)+')'}">${step===4&&demoStage<3?demoActions[demoStage]:step===13&&!boardValue('case')?'Next case':next[step]} →</button>`
  }}
 if(code&&!/^\d{6}$/.test(code))code=''
 if(code){stage.innerHTML='<h2>Connecting…</h2>';sync(key?'poll':'join')}else home()
