@@ -20,6 +20,14 @@ test('teacher and pupil can display all slides including the 2035 bulletin',()=>
   assert.ok(s.teacher.length>100 && s.pupil.length>100,'slide '+(i+1))
   assert.ok(s.controls.includes((i+1)+' / 21'))
  }
+ // The more specific selector keeps the generic white panel background from winning.
+ assert.ok(html.includes('.panel.purple{background:var(--v);color:white'))
+ const decisions=['I’ve dropped Sam','I’ve flagged this essay','I’ve made you a five-minute practice quiz']
+ for(const [i,decision] of decisions.entries()){
+  for(const view of ['teacher','pupil']){
+   assert.ok(screens[9+i][view].includes('<section class="panel purple"><h2>“'+decision))
+  }
+ }
  assert.match(screens[1].controls,/Go live/)
  assert.match(screens[2].teacher,/BREAKING NEWS/)
  assert.match(screens[2].pupil,/Eyes on the board/)
