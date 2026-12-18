@@ -1,0 +1,17 @@
+{
+  "main": "./_worker.js",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/class-api",
+      "/class-api/"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB"
+    }
+  ]
+}

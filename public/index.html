@@ -22,7 +22,7 @@ if(key)code=sessionStorage.room
 function say(msg){$('notice').textContent=msg;clearTimeout(say.timer);say.timer=setTimeout(()=>$('notice').textContent='',3500)}
 async function call(op,more={}){
 const r=await fetch('/class-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,code,key,id,step,...more}),signal:AbortSignal.timeout(7000)})
-if(r.status===404)throw Error('Room service missing (404). Check the Cloudflare Worker or Pages function.')
+if(r.status===404)throw Error('Room service missing (404). Check the Worker deploy command and root directory.')
 const x=await r.json().catch(()=>null)
 if(x?.error)throw Error(x.error)
 if(!r.ok||!x)throw Error('Room service returned HTTP '+r.status+'. Check Cloudflare routing.')

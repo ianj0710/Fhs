@@ -58,3 +58,14 @@ test('live API routing, D1 diagnostics and asset fallback', async()=>{
  const home=await worker.fetch(new Request('https://ai.sjclearn.com/'),{ASSETS:{fetch:()=>new Response('homepage')}})
  assert.equal(await home.text(),'homepage')
 })
+test('both build roots point to the same script, assets and D1 binding',()=>{
+ for(const root of ['../','../public/']){
+  const base=new URL(root,import.meta.url)
+  const config=JSON.parse(readFileSync(new URL('wrangler.jsonc',base),'utf8'))
+  assert.equal(new URL(config.main,base).href,new URL('../public/_worker.js',import.meta.url).href)
+  assert.equal(new URL(config.assets.directory+'/',base).href,new URL('../public/',import.meta.url).href)
+  assert.equal(config.assets.binding,'ASSETS')
+  assert.ok(config.assets.run_worker_first.includes('/class-api'))
+  assert.equal(config.d1_databases[0].binding,'DB')
+ }
+})

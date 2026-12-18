@@ -2,12 +2,13 @@
 
 A teacher-led 25-minute Year 7 lesson about emerging uses of AI. The 21 screens include a bilingual arrival prompt, paired votes, a collaborative drawing classifier and a real-or-generated picture quiz. No external AI API or pupil accounts.
 
-## Connect to Cloudflare Pages
+## Deploy with Cloudflare Workers Builds
 
-1. Create a Pages project connected to this GitHub repository. Use production branch `main`, framework **None**, repository root, build command **blank** and build output directory `public`. Keep the root at the repository level with `public/_worker.js` in the deployed output.
-2. Create a dedicated, empty Cloudflare D1 database, for example `fhs-lesson`. In the Pages project's production settings add a D1 binding with variable name `DB` and select that database. Tables are created when the first room opens.
-3. Redeploy after adding the binding. Add `ai.sjclearn.com` under **Custom domains** in Pages and follow the DNS prompts. The app uses relative URLs so the pages.dev address works too.
-4. Open the homepage and choose **Start as teacher**. Test with **Try pupil view** or another computer. Share the six-digit code and the pupil address `https://ai.sjclearn.com/?join`. Check the actual classroom network before the session.
+Connect this repository to the existing Worker, production branch `main`. Use repository root, no build command, and `npx wrangler deploy` as the deploy command. Workers Builds supplies the connected Worker name. The configuration in public supports an existing build root of public. Use only one build root.
+
+Wrangler runs the script at `public/_worker.js`, serves assets from public, and requests automatic provisioning of the D1 binding `DB`. The first room creates the tables. If an existing database must be used, set its database_id on the DB entry in the active Wrangler configuration before deploying. Do not commit API keys.
+
+Check /class-api for a connection status, then choose Start as teacher and Try pupil view. The pupil link is https://ai.sjclearn.com/?join.
 
 ## Classroom operation
 
