@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {DatabaseSync} from 'node:sqlite'
-import {onRequestPost} from '../functions/class-api.js'
+import worker from '../public/_worker.js'
 import {readFileSync} from 'node:fs'
 const sql=new DatabaseSync(':memory:')
 const DB={
@@ -12,7 +12,7 @@ const DB={
  batch(qs){return qs.map(q=>q.run())}
 }
 const env={DB}
-const call=async body=>(await onRequestPost({env,request:new Request('https://example.org/class-api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})})).json()
+const call=async body=>(await worker.fetch(new Request('https://example.org/class-api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}),env)).json()
 test('room permissions, complete lesson sequence, submissions and deletion',async()=>{
  const {key,code}=await call({op:'create'})
  assert.ok(key)
@@ -48,4 +48,13 @@ test('room permissions, complete lesson sequence, submissions and deletion',asyn
  assert.ok((await call({...teacher,op:'close'})).closed)
  assert.ok((await board()).error)
  assert.equal(sql.prepare('SELECT count(*) AS n FROM entries').get().n,0)
+})
+test('live API routing, D1 diagnostics and asset fallback', async()=>{
+ const request=new Request('https://ai.sjclearn.com/class-api')
+ assert.equal((await worker.fetch(request,{})).status,503)
+ const health=await worker.fetch(request,env)
+ assert.equal(health.status,200)
+ assert.match((await health.json()).status,/database connected/)
+ const home=await worker.fetch(new Request('https://ai.sjclearn.com/'),{ASSETS:{fetch:()=>new Response('homepage')}})
+ assert.equal(await home.text(),'homepage')
 })

@@ -1,5 +1,5 @@
 // Cloudflare Pages Function. Anyone can create a room. Its private key controls that room.
-export async function onRequestPost({request:req,env}){
+async function onRequestPost({request:req,env}){
 const db=env.DB
 const json=x=>Response.json(x,{headers:{'Cache-Control':'no-store'}}),err=error=>json({error})
 if(req.method!=='POST'||!req.headers.get('content-type')?.includes('application/json')||+req.headers.get('content-length')>20000)return err('Invalid request')
@@ -47,4 +47,31 @@ const samples=(await q("SELECT val FROM entries WHERE code=? AND task LIKE '3-%'
 data.push(...samples.map(x=>({t:'sample',v:JSON.parse(x.val)})))
 }
 return json({step:r.step,data})
+}
+
+// Explicit entry point shared by Pages advanced mode and Workers.
+export default {
+ async fetch(request, env) {
+  const path = new URL(request.url).pathname
+  if (path !== '/class-api' && path !== '/class-api/') {
+   return env.ASSETS.fetch(request)
+  }
+  const result = (body, status=200) => Response.json(body, {
+   status, headers:{'Cache-Control':'no-store'}
+  })
+  try {
+   if (!env.DB || typeof env.DB.prepare !== 'function') {
+    return result({error:'Lesson service reached. Connect a D1 database with the binding name DB and redeploy.'},503)
+   }
+   if (request.method === 'GET') {
+    await env.DB.prepare('SELECT 1 AS ready').first()
+    return result({status:'Lesson service and database connected.'})
+   }
+   if (request.method !== 'POST') return result({error:'Use POST to join or create a room.'},405)
+   return await onRequestPost({request, env})
+  } catch (error) {
+   console.error('Lesson API failed', error.name, error.message)
+   return result({error:'Lesson service reached. Request failed. Check the Cloudflare function logs.'},500)
+  }
+ }
 }

@@ -4,7 +4,7 @@ A teacher-led 25-minute Year 7 lesson about emerging uses of AI. The 21 screens 
 
 ## Connect to Cloudflare Pages
 
-1. Create a Pages project connected to this GitHub repository. Use production branch `main`, framework **None**, repository root, build command **blank** and build output directory `public`. Keep the root at the repository level so Pages discovers `functions/class-api.js`.
+1. Create a Pages project connected to this GitHub repository. Use production branch `main`, framework **None**, repository root, build command **blank** and build output directory `public`. Keep the root at the repository level with `public/_worker.js` in the deployed output.
 2. Create a dedicated, empty Cloudflare D1 database, for example `fhs-lesson`. In the Pages project's production settings add a D1 binding with variable name `DB` and select that database. Tables are created when the first room opens.
 3. Redeploy after adding the binding. Add `ai.sjclearn.com` under **Custom domains** in Pages and follow the DNS prompts. The app uses relative URLs so the pages.dev address works too.
 4. Open the homepage and choose **Start as teacher**. Test with **Try pupil view** or another computer. Share the six-digit code and the pupil address `https://ai.sjclearn.com/?join`. Check the actual classroom network before the session.
@@ -25,3 +25,9 @@ With Node.js 24, run `node --test tests/lesson.mjs`. Tests use a local SQLite ad
 2. Street dancer • generated for this lesson
 3. Chef • generated for this lesson
 4. [Spacewalk • NASA S84-27017](https://images-assets.nasa.gov/image/s84-27017/s84-27017~medium.jpg)
+
+## Deployment check
+
+Open `/class-api` on the deployed domain. GET performs a read-only database check. A JSON status confirming the connection means the Worker reached D1. A JSON binding error means the Worker is running and needs the DB binding. A 404 or HTML page means the API route did not reach this Worker.
+
+Pages uses advanced mode via `public/_worker.js`. A static-only Workers upload will not run the classroom API. For Workers, use a Worker script entry point of `public/_worker.js` with the static assets directory `public`, asset binding `ASSETS`, and a D1 binding `DB`. Keep `.assetsignore` so the script itself is not served as an asset.

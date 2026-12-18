@@ -22,8 +22,11 @@ if(key)code=sessionStorage.room
 function say(msg){$('notice').textContent=msg;clearTimeout(say.timer);say.timer=setTimeout(()=>$('notice').textContent='',3500)}
 async function call(op,more={}){
 const r=await fetch('/class-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,code,key,id,step,...more}),signal:AbortSignal.timeout(7000)})
-if(!r.ok)throw Error('Lesson service unavailable. Check the Pages deployment.')
-const x=await r.json();if(x.error)throw Error(x.error);return x}
+if(r.status===404)throw Error('Room service missing (404). Check the Cloudflare Worker or Pages function.')
+const x=await r.json().catch(()=>null)
+if(x?.error)throw Error(x.error)
+if(!r.ok||!x)throw Error('Room service returned HTTP '+r.status+'. Check Cloudflare routing.')
+return x}
 function home(){
 statusBox.innerHTML='<small>Digital literacy &nbsp; / &nbsp; 25 min</small>'
 stage.innerHTML=hero('')+`<section class="panel row spread"><form class=row id=form><h2>Join a lesson</h2><input id=pin aria-label="Room code" placeholder="123456" inputmode=numeric maxlength=6 required pattern="[0-9]{6}"><button class=lime>Join →</button></form>${joinOnly?'':'<button class=purple onclick="create(this)">Start as teacher →</button>'}</section>`
