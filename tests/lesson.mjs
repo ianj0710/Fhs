@@ -1,0 +1,47 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {DatabaseSync} from 'node:sqlite'
+import {onRequestPost} from '../functions/class-api.js'
+import {readFileSync} from 'node:fs'
+const sql=new DatabaseSync(':memory:')
+const DB={
+ prepare(s){
+  let stmt=sql.prepare(s), args=[]
+  return {bind(...a){args=a;return this},first(){return stmt.get(...args)},run(){return stmt.run(...args)},all(){return {results:stmt.all(...args)}}}
+ },
+ batch(qs){return qs.map(q=>q.run())}
+}
+const env={DB,TEACHER_PASSWORD:crypto.randomUUID()}
+const call=async body=>(await onRequestPost({env,request:new Request('https://example.org/class-api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})})).json()
+test('room permissions, complete lesson sequence, submissions and deletion',async()=>{
+ assert.ok((await call({op:'create'})).error)
+ const {key,code}=await call({op:'create',password:env.TEACHER_PASSWORD})
+ assert.match(code,/^\d{6}$/)
+ const teacher={key,code,id:crypto.randomUUID()}, pupil={code,id:crypto.randomUUID()}
+ const send=(step,val)=>call({...pupil,op:'send',step,val})
+ const board=()=>call({...teacher,op:'poll'})
+ assert.equal((await call({...pupil,op:'join'})).step,0)
+ assert.equal((await call({...pupil,op:'go',step:1})).step,0)
+ assert.ok((await call({...pupil,key:'invalid',op:'close'})).error)
+ const sketch={c:1,p:[[1,1,20,20,80,60]]}
+ const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8')
+ const order=JSON.parse(html.match(/const order=(\[.*?\])/)[1])
+ assert.equal(order.length,21)
+ for(const step of order){
+  await call({...teacher,op:'go',step})
+  assert.equal((await call({...pupil,op:'poll'})).step,step)
+  if(step===3||step===4){
+   assert.ok((await send(step,{c:0,p:[['bad',1]]})).error)
+   const x=await send(step,sketch)
+   if(step===4)assert.deepEqual(x.data.find(row=>row.t==='sample').v,sketch)
+   else assert.deepEqual((await board()).data.find(row=>row.t==='3-1').v,sketch)
+  }else if([0,1,5,13,14,6,7,8,9,11].includes(step)){
+   await send(step,0)
+   await send(step,1)
+   assert.deepEqual((await board()).data.filter(row=>row.t===String(step)).map(row=>row.v),[1])
+  }else assert.ok((await send(step,0)).error)
+ }
+ assert.ok((await call({...teacher,op:'close'})).closed)
+ assert.ok((await board()).error)
+ assert.equal(sql.prepare('SELECT count(*) AS n FROM entries').get().n,0)
+})
