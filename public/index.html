@@ -55,7 +55,14 @@ const changed=step!==x.step
 if(changed){revealed=false;showAnswer=false;window.scrollTo(0,0);lines=[];cat=0;galleryHidden=true;pop.close()}
 step=x.step;data=x.data
 const signature=JSON.stringify(x)
-if(changed||prev!==signature){prev=signature;render()}
+if(changed||prev!==signature){
+ try{render();prev=signature}
+ catch(displayError){
+  prev=''
+  console.error('Slide display failed',step,displayError)
+  say('Slide '+(order.indexOf(step)+1)+' could not display. Retrying…')
+ }
+}
 }catch(err){if(e!==epoch)return
 if(err.message.includes('closed')||err.message.includes('code')){code='';stage.innerHTML='<h2>Room closed or code incorrect.</h2><button onclick="leave()">Return to start</button>';nav.style.display='none';statusBox.innerHTML=''}
 else say(err.message.includes('simpler')?err.message:'Connection interrupted. Retrying…')}
@@ -104,6 +111,7 @@ const lessons={
 let revealed=false
 function teachSlide(){
 if(!key)return `<section class="focus35"><span class=tag>Fitzalan 2035</span><h1>Eyes on the board</h1><p lang=cy>Edrychwch ar y bwrdd.</p><div class=listen>Listen and discuss. Your next task will open here.</div></section>`
+if(step===12)return report()
 const [time,title,intro,a,b,question,answer]=lessons[step]
 return `<section class="teach35 stack"><div class="row spread"><span class=tag>Teacher led · ${time}</span><small>Pupil tasks paused</small></div><h1>${title}</h1><p>${intro}</p><div class=grid>${[a,b].map(([name,body],i)=>`<article class="panel ${i?'mint':''}"><h2>${name}</h2><p>${body}</p></article>`).join('')}</div><section class="talk35"><div class="row spread"><p><b>${question}</b></p><button class=lime aria-expanded="${revealed}" onclick="reveal35()">${revealed?'Hide':'Reveal'} discussion point</button></div>${revealed?`<p class=explain35>${answer}</p>`:''}</section></section>`
 }
