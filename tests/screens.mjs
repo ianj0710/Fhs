@@ -66,7 +66,7 @@ test('teacher and pupil can display all slides including the 2035 bulletin',()=>
  assert.match(screens[16].teacher,/Reveal · Identify/)
  assert.match(screens[17].pupil,/Send confidence/)
  assert.match(screens[17].teacher,/Reveal final stretch/)
- assert.doesNotMatch(screens[17].pupil,/95 out of 100/)
+ assert.doesNotMatch(screens[17].pupil,/Since when is pizza a sport/)
 })
 
 test('pupil retests the saved sketch with 15 additional labelled examples',()=>{
@@ -115,11 +115,11 @@ test('evaluation gives thinking time before an individual vote and partner expla
  assert.match(stage.innerHTML,/checking<strong>1/)
  step=17;data=[{t:'stretch',v:1}];render()
  assert.match(stage.innerHTML,/Back to confidence check/)
- assert.match(stage.innerHTML,/What does bias mean/)
+ assert.match(stage.innerHTML,/Who keeps losing points/)
  assert.match(notes[17],/completely free from human bias/)
  key='';render()
- assert.match(stage.innerHTML,/95 out of 100/)
- assert.match(stage.innerHTML,/We could reduce bias by/)
+ assert.match(stage.innerHTML,/Since when is pizza a sport/)
+ assert.match(stage.innerHTML,/I’d show the AI/)
  assert.match(stage.innerHTML,/tell your partner/)
  assert.doesNotMatch(stage.innerHTML,/Back to confidence check/)
  `,{assert,document,sessionStorage:{uid:'test'},location:{search:'',origin:'https://example.org'},URLSearchParams,setInterval(){}})

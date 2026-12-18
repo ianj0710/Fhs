@@ -197,7 +197,7 @@ const notes=[
 '19–21 min • Rehearse “I would let AI … because … but a person should …”. Link to ethical, informed citizens.',
 '21–23 min • Ask everyone to submit the gaps, then prepare a reason for the quiz decision. They can use the word bank or rehearse aloud.',
 '23–24 min • Reveal Evaluate and give 10 seconds of silence. Open the vote. Everyone explains to a partner. Show results and invite two different views. Ask what happened in our test that supports each view. Any choice can be justified.',
-'24–25 min • Give everyone 10 seconds, then take partner answers. Listen for an unfair pattern, a missing drawing style and a way to check it. Five errors are a clue, not proof. How many entries did each pupil make? Try drawings from more people and compare error rates. Super stretch • If humans create AI, can AI ever be completely free from human bias? Why?',
+'24–25 min • Ask pupils to draw a slice or a whole pizza in the air. Who keeps losing points? The model favours one drawing style because it only saw slices. That is an example of bias. Add whole pizzas labelled Food, then test fresh drawings of both styles. Super stretch • If humans create AI, can AI ever be completely free from human bias? Why?',
 ]
 let draft=[],ratings=[],showAnswer=false,sending=false
 const phase=()=>step<4?0:step<12?1:2
@@ -248,11 +248,11 @@ function explain(){
 function goalSlide(){
  const end=step===17, options=['Confident','Nearly there','Need help']
  const submitted=votes(17)
- if(end&&boardValue('stretch'))return '<div><span class=tag>Final stretch · Imagine this</span></div>'+title('Could our AI be biased?')+
- '<p>The AI marks 95 out of 100 drawings correctly. All five mistakes cost the same pupil a point.</p>'+
- promptBox('What does bias mean? How could the drawings we used to train our AI have affected this pupil’s score?')+
- '<p><b>Everyone</b> · Think for 10 seconds. Then tell your partner your answer and one way to reduce bias.</p>'+
- (key?`<div><button onclick="sync('stretch',{val:0})">← Back to confidence check</button></div>`:'<p>“Bias means … Our AI might have … We could reduce bias by …”</p>')
+ if(end&&boardValue('stretch'))return '<div><span class=tag>Final stretch · Imagine this</span></div>'+title('Since when is pizza a sport? 🍕')+
+ '<p>We only showed our AI pizza slices. Now it gives a point for every slice but calls every whole pizza “Sport”!</p>'+
+ promptBox('Who keeps losing points? What would you show the AI to make the game fair?')+
+ '<p><b>Everyone</b> · Draw a pizza in the air. Think for 10 seconds, then tell your partner how you’d fix the bias.</p>'+
+ (key?`<div><button onclick="sync('stretch',{val:0})">← Back to confidence check</button></div>`:'<p>“It’s unfair for … I’d show the AI …”</p>')
  return title(question)+goals.map(([name,text],i)=>`<div class=goal>${tag(i)}<p>${text}</p>${!end?'':key?`<div class=summary>${options.map((o,j)=>`<span>${o} <b>${submitted.filter(x=>x.v[i]===j).length}</b></span>`).join('')}</div>`:`<div class=row>${options.map((o,j)=>`<button aria-pressed="${ratings[i]===j}" class="${ratings[i]===j?'on':''}" onclick="ratings[${i}]=${j};render()">${o}</button>`).join('')}</div>`}</div>`).join('')+(end?key?promptBox('Which example from today changed or strengthened your view?')+`<div><button class=purple onclick="sync('stretch',{val:1})">Reveal final stretch →</button></div>`:`<button class=purple ${goals.every((_,i)=>ratings[i]!==undefined)?'':'disabled'} onclick="send(ratings)">${submitted.length?'Update':'Send'} confidence</button>${submitted.length?'<p>✓ Response recorded</p>':''}`:'<p>Use your drawings as evidence when you decide.</p>')
 }
 const first=()=>data.filter(x=>x.t.startsWith('6-'))
