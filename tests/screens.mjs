@@ -15,22 +15,22 @@ test('teacher and pupil can display all slides including the 2035 bulletin',()=>
    key='';render()
    return {teacher,pupil:stage.innerHTML,controls}
  })`,{document,sessionStorage:{uid:'test'},location:{search:'',origin:'https://example.org'},URLSearchParams,setInterval(){}})
- assert.equal(screens.length,21)
+ assert.equal(screens.length,18)
  for(const [i,s] of screens.entries()){
   assert.ok(s.teacher.length>100 && s.pupil.length>100,'slide '+(i+1))
-  assert.ok(s.controls.includes((i+1)+' / 21'))
+  assert.ok(s.controls.includes((i+1)+' / 18'))
  }
- // The more specific selector keeps the generic white panel background from winning.
- assert.ok(html.includes('.panel.purple{background:var(--v);color:white'))
- const decisions=['I’ve dropped Sam','I’ve flagged this essay','I’ve made you a five-minute practice quiz']
- for(const [i,decision] of decisions.entries()){
-  for(const view of ['teacher','pupil']){
-   assert.ok(screens[9+i][view].includes('<section class="panel purple"><h2>“'+decision))
-  }
- }
- assert.match(screens[1].controls,/Go live/)
- assert.match(screens[2].teacher,/BREAKING NEWS/)
- assert.match(screens[2].pupil,/Eyes on the board/)
- assert.match(screens[2].controls,/Open first vote/)
- assert.match(screens[3].pupil,/Should AI run Fitzalan/)
+ assert.match(screens[1].teacher,/How does AI learn/)
+ for(const i of [1,17])for(const word of ['Identify','Explain','Evaluate'])assert.ok(screens[i].teacher.includes(word))
+ assert.match(screens[5].teacher,/Show my label/)
+ assert.match(screens[6].pupil,/Send example/)
+ assert.match(screens[8].pupil,/Test my drawing/)
+ assert.match(screens[10].pupil,/Send example/)
+ assert.match(screens[11].teacher,/Before/)
+ assert.match(screens[12].teacher,/BREAKING NEWS/)
+ assert.match(screens[12].pupil,/Eyes on the board/)
+ assert.match(screens[13].pupil,/I’ve dropped Sam/)
+ assert.equal(screens[15].pupil.match(/<select/g).length,7)
+ assert.match(screens[16].teacher,/Reveal · Identify/)
+ assert.match(screens[17].pupil,/Send confidence/)
 })

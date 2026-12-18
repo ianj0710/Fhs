@@ -1,6 +1,6 @@
 # Fitzalan 2035 • Sketch Lab
 
-A teacher-led 25-minute Year 7 lesson about emerging uses of AI. The 21 screens include a bilingual arrival prompt, paired votes, a collaborative drawing classifier and a real-or-generated picture quiz. No external AI API or pupil accounts.
+A teacher-led 25-minute Year 7 lesson about emerging uses of AI. The 18 slides explore how AI learns and when to trust it. Pupils train, test and improve a drawing classifier, discuss two school decisions, complete a gap-fill and assess their confidence. No external AI API or pupil accounts.
 
 ## Deploy with Cloudflare Workers Builds
 
@@ -12,15 +12,15 @@ Check /class-api for a connection status, then choose Start as teacher and Try p
 
 ## Classroom operation
 
-Anyone with the homepage link can currently start a separate room without a password. Keep the teacher tab open. Its room control key stays in the tab's session storage. Pupil screens poll every 1.6 seconds. Use the green button to release each task. The discussion reveal only changes the board. Leave time to submit before changing slides. Keep each pupil in one tab for matched votes. Joined counts sessions, including anyone who has left.
+Anyone with the homepage link can currently start a separate room without a password. Keep the teacher tab open. Its room control key stays in the tab's session storage. Pupil screens poll every 1.6 seconds. Use the green button to release each task. Opening Notes shows them on the teacher screen, including any mirrored projector. Plenary reveals are synchronised to pupil screens. Leave time to submit before changing slides. Keep each pupil in one tab. Each can send up to 30 training sketches per round, including multiple examples in a single category. Their latest test sketch is scored against both training sets. The scores use the same test set, even if accuracy falls. Joined counts sessions, including anyone who has left.
 
 The code allows anyone with it to join. Use anonymous, non-personal sketches only. Drawing submissions may appear in the gallery and in model matches. Gallery visibility does not remove training data. End lesson deletes the room and its entries. Abandoned rooms become inaccessible after two hours and are cleared on the next successful room creation. No scheduled deletion job is included.
 
 ## Running checks
 
-With Node.js 24, run `node --test tests/lesson.mjs`. Tests use a local SQLite adapter and do not require Cloudflare credentials.
+With Node.js 24, run `node --test tests/*.mjs`. Tests use a local SQLite adapter and do not require Cloudflare credentials.
 
-## Picture credits
+## Archived picture quiz credits
 
 1. [Basketball • Pexels 2834917](https://images.pexels.com/photos/2834917/pexels-photo-2834917.jpeg)
 2. Street dancer • generated for this lesson

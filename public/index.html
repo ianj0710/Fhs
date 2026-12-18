@@ -4,6 +4,25 @@
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero svg{max-height:22vh}.reveal{grid-template-columns:1fr 1fr}footer{position:static}.row,header,footer{gap:9px}.choice{min-height:auto}button{padding:10px 13px}main{min-height:0}.logo{font-size:23px}}
 .arrival,.news{background:#5336c7;color:white;border:2px solid var(--ink);border-radius:26px;box-shadow:0 5px var(--ink);padding:clamp(20px,3vw,48px);display:grid;gap:18px}.arrival em{font-style:normal;color:var(--lime)}.arrival p{font-size:clamp(17px,1.5vw,26px)}.cloud{display:flex;align-items:center;justify-content:center;gap:6px 22px;flex-wrap:wrap;color:#5137c8}.cloud b:nth-child(2n){color:#ae2953}.cloud b:nth-child(3n){color:#006b5b}.cloud sup{font-size:14px}summary{cursor:pointer;font-size:22px;font-weight:bold;color:#5336c7}.news{background:radial-gradient(ellipse at right,#353484,#101533 78%);overflow:hidden;padding:4vw;gap:4vh}.news strong,.strap{background:#c51c40;padding:10px 17px;font-weight:bold}.news h1{font-size:clamp(50px,7.6vw,132px);max-width:1000px;animation:news .55s ease-out}.strap{background:#ffdf70;color:#171838;font-size:clamp(20px,2vw,34px);animation:news .8s ease-out}@keyframes news{from{opacity:0;transform:translateX(-50px)}}@media(prefers-reduced-motion:reduce){.news *{animation:none!important}}.reveal img{height:22vh;object-fit:contain}
 .teach35 h1{font-size:clamp(34px,4vw,65px)}.teach35 h2{font-size:clamp(24px,2.3vw,36px);margin-bottom:10px}.teach35 p{font-size:clamp(18px,1.7vw,28px);line-height:1.29}.teach35 article{padding:clamp(16px,1.7vw,27px)}.talk35,.focus35{background:#5137c8;color:white;border:2px solid var(--ink);padding:clamp(18px,2vw,30px);border-radius:21px}.talk35 button{color:var(--ink);font-size:16px}.talk35 .row p{flex:1 1 420px}.explain35{border-top:1px solid #ffffff66;margin-top:15px;padding-top:13px;scroll-margin-bottom:100px}.focus35{text-align:center;padding:9vh 4vw}.focus35 h1{margin:24px auto 12px}.listen{margin-top:30px;color:var(--lime);font-weight:bold}body:has(.teach35) main{padding:2vh 0}footer{gap:8px}footer select{max-width:45vw}@media(max-width:760px){footer select{max-width:100%}}
+:root{--paper:#f9f8f2}body{background:var(--paper)}
+header{padding:10px 4%;border-bottom:1px solid #d7d5de}footer{padding:10px 4%;border-top:1px solid #d7d5de}
+main{min-height:calc(100dvh - 143px);padding:2.4vh 0;gap:clamp(14px,2.8vh,32px)}
+h1{font-size:clamp(38px,min(5vw,8.7vh),78px);max-width:21em;line-height:1.06}
+p{font-size:clamp(19px,min(2.25vw,3.75vh),34px);line-height:1.34}
+.phase{display:inline-flex;gap:11px;align-items:center;font-size:clamp(16px,1.45vw,24px);font-weight:bold}
+.phase i{font-style:normal}.p0{color:#5033ae}.p1{color:#006452}.p2{color:#993b12}
+.tint0{background:#ece7ff}.tint1{background:#d0f4e9}.tint2{background:#ffe8ce}
+.tile,.goal,.gap,.prompt{padding:clamp(16px,2.1vw,34px);border-radius:21px}
+.tile h2{margin-bottom:12px}.tile p{font-size:clamp(19px,2vw,31px)}.tile:has(progress) h2{font-size:clamp(44px,5vw,80px);margin:8px 0}
+.prompt{background:#271c51;color:white;line-height:1.35}
+.goal,.gap{display:grid;align-items:center;gap:16px;grid-template-columns:clamp(130px,14vw,200px) 1fr}
+.goal{background:white;border:1px solid #dfdce6}.goal p{font-size:clamp(19px,2vw,30px)}
+.goal .summary,.goal .row{grid-column:2}.summary{display:flex;gap:20px;flex-wrap:wrap}.summary b{color:#5336c7}
+.demo{align-items:center}.sketch{width:min(85%,36vh);margin:auto;background:white;border:2px dashed #937ddf;border-radius:30px}.sketch svg{display:block;width:100%}
+.gap{font-size:clamp(18px,1.8vw,27px);line-height:1.7;padding:clamp(12px,1.35vw,22px)}.gap select{font-size:18px;padding:8px;margin:3px;max-width:min(100%,430px);text-overflow:ellipsis}
+.answer{border-bottom:2px solid currentColor}.mark{font-weight:bold;font-size:16px;color:#36315a}.blank{letter-spacing:.08em}
+#notice{max-width:92vw;width:max-content}footer button,footer select{font-size:16px;padding:10px 14px}
+@media(max-width:760px){.goal,.gap{grid-template-columns:1fr;gap:8px}.goal .row,.goal .summary{grid-column:1}footer{gap:12px}footer .row{order:3}footer select{max-width:58vw}.row button{font-size:16px}header small{display:none}.hero h1{font-size:40px}.gap select{display:block;width:100%;margin:4px 0}main{min-height:0}h1{font-size:36px}}
 </style>
 <header><div class=logo><i>✳</i>Sketch Lab</div><div id=status class=row></div></header><main id=stage></main><footer id=nav hidden style="display:none"></footer><div id=notice role=status></div><dialog id=pop></dialog>
 <script>
@@ -14,14 +33,14 @@ const art=`<svg viewBox="0 0 490 400" aria-hidden="true"><g stroke="#191632" str
 <path d="M177 159v22m108-22v22m-75 10q20 22 42 0" stroke="#dcfc77" stroke-width="14"/><path d="M167 201h17m94 0h17" stroke="#ff97b7" stroke-width="9"/><rect x="194" y="292" width="78" height="35" rx="16" fill="#b6a3ff"/><circle cx="215" cy="310" r="4"/></g>
 <g transform="rotate(24 380 235)"><rect x="358" y="124" width="50" height="180" fill="#ffcf52"/><path fill="#ff99ae" d="M358 124v-24q0-16 15-16h20q15 0 15 16v24Z"/><path fill="#ffe7c3" d="M358 304l25 53 25-53Z"/><path d="M383 350v-10M358 145h50"/></g>
 <rect x="316" y="233" width="80" height="63" rx="28" fill="white" transform="rotate(14 356 263)"/><path fill="#ffe17c" d="M65 27l12 39 34 12-34 11-12 38-12-38-35-11 35-12Z"/><path d="M408 24v41m-20-21h40M55 282v46m-23-23h46" stroke="#dcfc77"/><path d="M147 384q60-26 142-8t65-18" stroke="white" fill="none"/></g></svg>`
-const hero=extra=>`<section class=hero><div><span class=tag>Year 7 • Emerging technology</span><h1>Fitzalan<br><em>2035</em></h1><p>Year 7, the future of your school is in your hands.</p>${extra}</div>${art}</section>`
+const hero=extra=>`<section class=hero><div><span class=tag>Year 7 • Emerging technology</span><h1>Artificial<br><em>Intelligence</em></h1><p>How does AI learn, and can we trust it?</p>${extra}</div>${art}</section>`
 const params=new URLSearchParams(location.search),room=params.get('room'),joinOnly=params.has('join')||room
 const id=sessionStorage.uid||=Array.from(crypto.getRandomValues(new Uint8Array(18)),n=>n.toString(16).padStart(2,'0')).join('')
 let code=room||'',key=joinOnly?'':sessionStorage.hostKey||'',step=-1,data=[],prev='',galleryHidden=true,cat=0,lines=[],busy=false,epoch=0
 if(key)code=sessionStorage.room
 function say(msg){$('notice').textContent=msg;clearTimeout(say.timer);say.timer=setTimeout(()=>$('notice').textContent='',3500)}
 async function call(op,more={}){
-const r=await fetch('/class-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,code,key,id,step,...more}),signal:AbortSignal.timeout(7000)})
+const r=await fetch('/class-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,code,key,id,step,cacheStep:prev?step:null,...more}),signal:AbortSignal.timeout(7000)})
 if(r.status===404)throw Error('Room service missing (404). Check the Worker deploy command and root directory.')
 const x=await r.json().catch(()=>null)
 if(x?.error)throw Error(x.error)
@@ -51,9 +70,11 @@ const e=++epoch;busy=true
 try{
 let x=await call(op,more);if(e!==epoch)return
 if(x.closed)return leave()
+if(x.unchanged)return
 const changed=step!==x.step
-if(changed){revealed=false;showAnswer=false;window.scrollTo(0,0);lines=[];cat=0;galleryHidden=true;pop.close()}
+if(changed){showAnswer=false;draft=[];ratings=[];window.scrollTo(0,0);lines=[];cat=0;galleryHidden=true;pop.close()}
 step=x.step;data=x.data
+if(changed&&step===17&&votes(17).length)ratings=votes(17)[0].v.slice()
 const signature=JSON.stringify(x)
 if(changed||prev!==signature){
  try{render();prev=signature}
@@ -63,65 +84,12 @@ if(changed||prev!==signature){
   say('Slide '+(order.indexOf(step)+1)+' could not display. Retrying…')
  }
 }
+return true
 }catch(err){if(e!==epoch)return
 if(err.message.includes('closed')||err.message.includes('code')){code='';stage.innerHTML='<h2>Room closed or code incorrect.</h2><button onclick="leave()">Return to start</button>';nav.style.display='none';statusBox.innerHTML=''}
-else say(err.message.includes('simpler')?err.message:'Connection interrupted. Retrying…')}
+else say(err.name==='Error'?err.message:'Connection interrupted. Retrying…')}
 finally{if(e===epoch)busy=false}}
-const order=[0,16,12,1,2,3,17,4,18,5,13,14,19,6,7,8,9,10,20,11,15]
-const tasks=['Arrival','First vote','Learning from examples','Train','Test','Selection','Image 1','Image 2','Image 3','Image 4','Picture reveal','Final vote','News 2035','Homework','Learning','Class verdict','Everyday AI','Making predictions','Fair decisions','Generative AI','Weigh the evidence']
-const nextText=['Explain AI','Go live','Open first vote','How AI learns','Open drawing','Explain testing','Open test','Discuss decisions','Open first case','Next case','Next case','Explain generative AI','Open picture vote','Next picture','Next picture','Next picture','Reveal answers','Discuss evidence','Open final vote','Compare votes','End lesson']
-const lessons={
-16:['2–3 min','Where’s the AI in a music app?',
-'Artificial intelligence (AI) helps computers do things like recognise voices, spot patterns and make predictions.',
-['Press play','The app follows your instruction and plays a song.'],
-['Made for you','The app uses listening patterns to predict a song you might like.'],
-'What could the app learn if you kept skipping a song?',
-'Skipping is a clue. You might dislike the song, or you might just be in a different mood. New uses of AI keep emerging. What if a school used it to make decisions?'],
-2:['5–7 min','How can a computer learn from us?',
-'Machine learning is a way to build AI using examples. We’ll teach our model to sort drawings into three groups.',
-['🍕  Example','Draw one object. A slice of pizza is your example.'],
-['🏷️  Label','Choose Food. The drawing and its label become training data.'],
-'If everyone in the Food group draws pizza, what might the model struggle with?',
-'It may miss food that looks different. Let’s vary our examples. Choose Food, Transport or Sport, draw one object without words, then send it.'],
-17:['9–10 min','What does the model actually see?',
-'Our model compares the lines in a new drawing with the training sketches. It predicts the label of the closest match.',
-['Training sketch','A football labelled Sport.'],
-['New sketch','An orange drawn as a simple circle.'],
-'Which label might the orange get? Why?',
-'If the football is the closest match, it predicts Sport. Test a fresh drawing. Your chosen label checks the prediction. The model only sees your lines.'],
-18:['13–14 min','Should a prediction become a decision?',
-'AI can look through records quickly. When important information is missing, a decision based on those records can be unfair.',
-['The record','A pupil arrived late three times this week. The system recommends detention.'],
-['The missing detail','The school bus broke down on all three mornings.'],
-'Would you accept the decision, ask for more evidence or overrule it?',
-'Accept means let it stand. Challenge means ask for evidence. Overrule means replace the decision. For each case, give a reason for your vote.'],
-19:['18–19 min','Can AI make a picture from scratch?',
-'Generative AI learns patterns from examples and can use them to create new images, words or sounds.',
-['Classify','Give our model a sketch. It chooses a label such as Sport.'],
-['Generate','Ask for a basketball match on the Moon. An image generator can create that scene.'],
-'If a picture looks convincing, what else could you check?',
-'Look for the original source and compare it with independent reports. Vote on four pictures and remember which clues influenced you.'],
-20:['22–23 min','How much power would you give AI?',
-'As new uses of AI emerge, we need to decide who checks the results and who takes responsibility.',
-['A benefit','Which task could AI help a teacher or pupil do?'],
-['A risk','Where did our model or the fictional school system miss something important?'],
-'Which example from today gives you the strongest reason for your vote?',
-'Try this with a partner. “I would let AI … because … . I would keep a person in charge of … because … .” You can keep your first view or change it.']
-}
-let revealed=false
-function teachSlide(){
-if(!key)return `<section class="focus35"><span class=tag>Fitzalan 2035</span><h1>Eyes on the board</h1><p lang=cy>Edrychwch ar y bwrdd.</p><div class=listen>Listen and discuss. Your next task will open here.</div></section>`
-if(step===12)return report()
-const [time,title,intro,a,b,question,answer]=lessons[step]
-return `<section class="teach35 stack"><div class="row spread"><span class=tag>Teacher led · ${time}</span><small>Pupil tasks paused</small></div><h1>${title}</h1><p>${intro}</p><div class=grid>${[a,b].map(([name,body],i)=>`<article class="panel ${i?'mint':''}"><h2>${name}</h2><p>${body}</p></article>`).join('')}</div><section class="talk35"><div class="row spread"><p><b>${question}</b></p><button class=lime aria-expanded="${revealed}" onclick="reveal35()">${revealed?'Hide':'Reveal'} discussion point</button></div>${revealed?`<p class=explain35>${answer}</p>`:''}</section></section>`
-}
-function reveal35(){revealed=!revealed;render();if(revealed)document.querySelector('.explain35').scrollIntoView({block:'nearest'})}
 const words=['TikTok','Spotify','Face unlock','YouTube','Gaming','Netflix','Maps','Predictive text','Voice assistants','Snapchat','Translation','Search','Chatbots','Photo filters','Shopping','Smart speakers','Email filters','Social feeds','Learning apps','Another example','Not sure yet']
-const policy=['AI runs the school','AI advises people','Keep AI out']
-const cases={
-5:['Team selection','“I’ve dropped Sam from the team. Zero goals this season.”','Sam is the goalkeeper and saved two penalties last week.','Which information should count?'],
-13:['Homework check','“I’ve flagged this essay as AI-written. No marks.”','The pupil has handwritten notes and six saved drafts.','What would you check before deciding?'],
-14:['Personalised learning','“I’ve made you a five-minute practice quiz on the questions you missed.”','You can try again, but the app only offers easier questions.','How could this help? When might it hold someone back?']}
 const tally=(n,i)=>votes(n).filter(x=>x.v===i).length
 function arrive(){
 let chosen=votes(0)[0]?.v
@@ -129,33 +97,13 @@ let cloud=words.map((w,i)=>({w,n:tally(0,i)})).filter(x=>x.n).sort((a,b)=>b.n-a.
 return `<section class="arrival"><span class=tag>As you log in • Wrth fewngofnodi</span><h1>Where have you used AI in the last <em>24 hours?</em></h1><p lang=cy>Ble wyt ti wedi defnyddio deallusrwydd artiffisial yn ystod y 24 awr ddiwethaf?</p></section>`+(key?`<section class="panel row spread"><div><b>Join the class</b><div id=link>${link()}</div></div><span class=code>${code}</span><button onclick="copyLink()">Copy pupil link</button><a target=_blank rel=noopener href="${link()}">Try pupil view ↗</a></section><section class="panel stack"><small>Our class • ${votes(0).length} responses</small><div class=cloud>${cloud.map(x=>`<b style="font-size:${Math.min(55,19+5*x.n)}px">${x.w} <sup>${x.n}</sup></b>`).join('')||'<p>Think back to yesterday. You might have used AI without noticing.</p>'}</div></section>`:`<div class="panel stack"><h2>${chosen===undefined?'Think of one example.':'✓ '+words[chosen]+' added'}</h2><p>What did the technology recognise, recommend or predict?</p><details><summary>${chosen===undefined?'Choose your example':'Change your example'}</summary><div class=row style="padding:16px 0">${words.map((w,i)=>`<button class="${chosen===i?'on':''}" onclick="send(${i})">${w}</button>`).join('')}</div></details><small>If yours is missing, pick “Another example” and tell us about it.</small></div>`)
 }
 function report(){
-return `<section class=news><div class="row spread"><strong>● &nbsp; BREAKING NEWS</strong><small>Cardiff • September 2035 • Fictional report</small></div><h1>AI to run Fitzalan High School?</h1><p>A proposal would give an AI system the power to pick teams, mark homework and plan lessons.</p><div class=strap>Year 7 gets the deciding vote</div></section><p>You’re the school council. What would you want to know before handing over control?</p>`
+return `<section class=news><div class="row spread"><strong>● &nbsp; BREAKING NEWS</strong><small>Cardiff • September 2035 • Fictional report</small></div><h1>AI to run Fitzalan High School?</h1><p>A proposal would give an AI system the power to pick teams, mark homework and plan lessons.</p><div class=strap>Year 7 reviews the proposal</div></section><p>You’re the school council. What could happen if AI makes a mistake about a person?</p>`
 }
-function ballot(){
-return `<h1>Should AI run Fitzalan?</h1><p>${step===1?'Make your first decision. What could go right? What worries you?':'Decide again. Which example from today best supports your view?'}</p>`+(key?`<div class=grid>${policy.map((w,i)=>`<div class=choice><small>Option ${i+1}</small>${w}</div>`).join('')}</div><h2>${votes(step).length} / ${votes('join').length} voted</h2><p>The class split stays hidden until the verdict.</p>`:choices(policy))
-}
-function verdict(){
-let before=votes(1),after=votes(11),both=after.filter(x=>before.some(b=>b.u===x.u)),changes=both.filter(x=>before.some(b=>b.u===x.u&&b.v!==x.v))
-return '<h1>The verdict is in.</h1>'+(key?`<div class=grid>${[1,11].map((n,i)=>`<section class="panel stack ${i?'mint':''}"><h2>${i?'Final':'First'} vote · ${votes(n).length}</h2>${policy.map((w,j)=>`<div><b>${w} · ${tally(n,j)}</b><progress max="${votes(n).length||1}" value="${tally(n,j)}"></progress></div>`).join('')}</section>`).join('')}</div><p>${changes.length} of ${both.length} pupils who voted twice changed their minds.</p>`:`<div class=grid>${[before,after].map((a,i)=>`<section class="panel stack ${i?'mint':''}"><small>${i?'My final vote':'My first vote'}</small><h2>${policy[a[0]?.v]||'No vote'}</h2></section>`).join('')}</div>`)+'<p>“I changed my mind / kept my view because …” Use evidence from the sketches, decisions or images.</p><p><b>Exit question</b> — As AI develops, what is one decision you would keep in human hands? Why?</p>'
-}
-
 const cats=['Food','Transport','Sport'],ideas=['pizza, banana, apple','bike, plane, bus','football, racket, rugby ball']
-const photos=['A basketball player jumping towards a hoop','A dancer balancing on one hand','A chef cooking over a flame','An astronaut floating above Earth']
-const src=i=>'/image'+(i?i+1:'')+'.jpeg'
-const answers=[0,1,1,0],labels=['Real photo','AI-generated']
 const votes=n=>data.filter(x=>x.t==String(n))
 const send=val=>sync('send',{val})
 const link=()=>location.origin+'/?room='+code
-function go(n){
-if(n===4&&!data.some(x=>x.t.startsWith('3-')))return say('Collect at least one drawing before testing.')
-sync('go',{step:n})}
 function end(){if(confirm('End this lesson and delete its drawings and votes?'))sync('close')}
-function choices(list,correct=-1,why=''){
-let v=votes(step),picked=v[0]?.v
-return `<div class=grid>${list.map((txt,i)=>key?`<div class=choice><span>${txt}</span><b>${v.filter(x=>x.v===i).length} votes</b><progress value="${v.filter(x=>x.v===i).length}" max="${v.length||1}"></progress></div>`:`<button class="choice ${picked===i?'on':''}" onclick="send(${i})">${picked===i?'✓ ':''}${txt}</button>`).join('')}</div>`+
-(key?`<p>${v.length} responses</p>`:picked!==undefined?'<p>✓ Vote saved. Tap another choice to change it.</p>':'<p>Choose one answer.</p>')+
-(correct>=0&&v.length&&(key?showAnswer:picked!==undefined)?`<div class="panel mint"><b>${list[correct]}</b> • ${why}</div>`:'')+(key&&correct>=0?`<button onclick="showAnswer=!showAnswer;render()">${showAnswer?'Hide':'Reveal'} explanation</button>`:'')}
-let showAnswer=false
 function svg(p){return '<svg viewBox="0 0 256 256">'+p.map(l=>'<polyline fill="none" stroke="#191632" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" points="'+l.join(' ')+'"/>').join('')+'</svg>'}
 function inspect(i){let item=data[i];pop.innerHTML=svg(item.v.p)+'<div class="row spread"><button id=remove>Remove drawing</button><button onclick="pop.close()">Close</button></div>';$('remove').onclick=()=>{pop.close();sync('remove',{task:item.t,val:item.u})};pop.showModal()}
 function feature(p){
@@ -167,16 +115,6 @@ return g.getImageData(0,0,24,24).data.filter((_,i)=>i%4===3)}
 function guess(p,train){let f=feature(p),best,score=Infinity
 for(let x of train){let d=x.f.reduce((s,v,i)=>s+(v-f[i])**2,0);if(d<score){best=x;score=d}}
 return best}
-function sketches(){
-const test=step===4,train=data.filter(x=>x.t.startsWith('3-')||x.t==='sample').map(x=>x.v),tests=votes(4)
-if(test)train.forEach(x=>x.f=feature(x.p))
-let title=test?'Can you fool the model?':'Teach the model to see'
-let intro=`<h1>${title}</h1><p>${test?'Draw a new object. Could an orange look like a football?':'Choose a label, then sketch one object. No words or names.'}</p>`
-if(key){
-let hits=tests.filter(x=>test&&guess(x.v.p,train)?.c===x.v.c).length
-return intro+(test?`<section class="panel mint"><h2>${hits} of ${tests.length} predictions matched</h2><p>The model picks the label of the closest sketch. What happens if a category is missing?</p></section><p>Go back to Train to add examples. We’ll test the same drawings again.</p>`:`<div class=grid>${cats.map((c,i)=>`<div class=panel><h2>${c} · ${train.filter(x=>x.c===i).length}</h2>${ideas[i]}</div>`).join('')}</div><div class="row spread"><h2>Training sketches · ${train.length}</h2><button onclick="galleryHidden=!galleryHidden;render()">${galleryHidden?'Show':'Hide'} gallery</button></div>${galleryHidden?'<p class=muted>Gallery hidden. Show it to enlarge or remove a drawing.</p>':'<div class=gallery>'+data.map((x,i)=>x.t.startsWith('3-')?`<button onclick="inspect(${i})">${svg(x.v.p)}${cats[x.v.c]}</button>`:'').join('')+'</div>'}`)}
-let match=test&&tests.length&&guess(tests[0].v.p,train)
-return intro+`<div class=grid><canvas id=pad width=512 height=512 aria-label="Sketch here"></canvas><div class=stack style="align-content:center"><div class=row>${cats.map((c,i)=>`<button class="${cat===i?'on':''}" onclick="cat=${i};render()">${c}${!test&&votes('3-'+i).length?' ✓':''}</button>`).join('')}</div><p>Try a ${ideas[cat].replaceAll(', ',', or ')}.</p><div class=row><button onclick="lines.pop();paint()">Undo</button><button onclick="lines=[];paint()">Clear</button></div><button class=purple onclick="submitSketch()">${test?'Test my sketch':votes('3-'+cat).length?'Replace example':'Send example'} →</button>${match?`<div class="panel mint"><h2>Prediction: ${cats[match.c]}</h2>Closest training sketch • You chose ${cats[tests[0].v.c]}<div style="width:96px">${svg(match.p)}</div></div>`:test?'Your label is only used to check the result.':train.length+' of 3 labels sent. Try another category.'}</div></div>`}
 function paint(){let g=$('pad').getContext('2d');g.clearRect(0,0,512,512);g.lineWidth=12;g.lineJoin=g.lineCap='round';g.strokeStyle='#191632';for(let l of lines){g.beginPath();for(let i=0;i<l.length;i+=2)g.lineTo(l[i]*2,l[i+1]*2);g.stroke()}}
 function pad(){let c=$('pad');if(!c)return;paint()
 function point(e){if(!c.hasPointerCapture(e.pointerId))return
@@ -185,32 +123,161 @@ if(l.length&&Math.hypot(l.at(-2)-x,l.at(-1)-y)<1.9)return
 if(lines.reduce((s,v)=>s+v.length,0)>3600)return say('Sketch full. Send or undo a stroke.')
 l.push(x,y);paint()}
 c.onpointerdown=e=>{if(e.isPrimary){c.setPointerCapture(e.pointerId);lines.push([]);point(e)}};c.onpointermove=e=>{if(e.isPrimary)point(e)}}
-async function submitSketch(){let p=lines.filter(l=>l.length>=4);if(!p.length)return say('Draw an object first.')
-let old=step;await send({p,c:cat});if(step===old&&data.some(x=>x.t===(step===3?'3-'+cat:'4')&&JSON.stringify(x.v.p)===JSON.stringify(p))){lines=[];render();say('Sketch received ✓')}}
-function content(){
-if(!step)return arrive()
-if(step===1||step===11)return ballot()
-if(step===15)return verdict()
-
-if(step<=4)return sketches()
-if(cases[step]){const [name,decision,context,ask]=cases[step];return `<h2>AI in charge • ${name}</h2><section class="panel purple"><h2>${decision}</h2></section><p><b>New evidence</b> — ${context}</p>`+choices(['Accept','Challenge','Overrule'])+`<p>${ask} Talk to a partner before you vote.</p>`}
-if(step>=6&&step<=9){let i=step-6,v=votes(step)
-return `<div class="row spread"><h2>Real photo or AI-generated?</h2><span class=tag>Picture ${i+1} / 4</span></div><img class=pic src="${src(i)}" alt="${photos[i]}">`+(key?`<div class="row spread"><p>Which detail influenced your decision?</p><h2>${v.length} / ${votes('join').length} voted</h2></div>`:`<div class=grid>${labels.map((s,j)=>`<button style="font-size:26px" class="${v[0]?.v===j?'on':''}" onclick="send(${j})">${v[0]?.v===j?'✓ ':''}${s}</button>`).join('')}</div><p>${v.length?'Vote saved. You can change it until the next slide.':'Vote now. What makes you think so?'}</p>`)}
-if(step===10)return `<h1>Which pictures fooled you?</h1><p>${key?'Class score · '+answers.reduce((a,v,i)=>a+tally(i+6,v),0)+' correct out of '+answers.reduce((a,v,i)=>a+votes(i+6).length,0)+' votes':'Your score · '+answers.reduce((a,v,i)=>a+tally(i+6,v),0)+' / 4'}</p><div class="grid reveal">${photos.map((s,i)=>{let v=votes(i+6),n=v.filter(x=>x.v===0).length;return `<div class="stack panel"><img alt="${s}" src="${src(i)}"><strong>${i+1}. ${labels[answers[i]]}</strong>${key?`Real: ${n} · AI: ${v.length-n}`:v.length?'You: '+labels[v[0].v]:'No vote'}<small>${i===0?'<a target=_blank href="https://images.pexels.com/photos/2834917/pexels-photo-2834917.jpeg">Pexels ↗</a>':i===3?'<a target=_blank href="https://images-assets.nasa.gov/image/s84-27017/s84-27017~medium.jpg">NASA ↗</a>':'Created with AI'}</small></div>`}).join('')}</div><p>Our model sorts images. Generative AI can create new ones. What source would you check before sharing?</p>`
-return ''
-}
 function copyLink(){if(navigator.clipboard)navigator.clipboard.writeText(link()).then(()=>say('Link copied'),()=>prompt('Copy link',link()));else prompt('Copy link',link())}
+const order=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]
+const titles=['Arrival','Our question','What is AI?','Emerging technology','How machines learn','Model a sketch','Train','Inspect the data','Test','Explain the errors','Improve','Compare results','News 2035','School decisions','Weigh the evidence','Complete the gaps','Discuss answers','Review objectives']
+const next=['Our question','What is AI?','Explore change','How AI learns','Show an example','Open drawing','Inspect the data','Open test','Discuss results','Open round two','Compare scores','Go live','Open decisions','Weigh the evidence','Open gap-fill','Review answers','Revisit goals','End lesson']
+const goals=[['Identify','I can name a use of AI and say what it does.'],['Explain','I can explain how a model learns from examples.'],['Evaluate','I can give a benefit and a risk, then justify my decision.']]
+const question='How does AI learn, and can we trust it?'
+const notes=[
+'0–3 min • Ask which feature uses AI. Accept spoken examples from school or home. No phone ownership assumed.',
+'3 min • Read each goal. Ask partners to explain “trust” in their own words.',
+'3–4 min • Give thinking time. Pressing play follows a command. A recommendation is a prediction.',
+'4–5 min • AI has existed for decades. Emerging uses create new choices. Tomorrow is a possibility, not a fact.',
+'5–6 min • Data means information. Say “example”, “label” and “prediction” together. The model stores examples and compares shapes.',
+'6–7 min • Model a quick sketch with the class. Reveal the label. Invite three groups to start on different categories.',
+'7–9 min • Allow 60–90 seconds. Encourage several different objects. No writing or personal information. Hide the gallery until ready.',
+'9 min • Which label is underrepresented? Have we drawn too many examples of one thing? Connect to data and computational thinking.',
+'9–11 min • Ask for one fresh drawing per pupil. The intended label checks the guess. It does not influence the prediction.',
+'11 min • Ask for a numerator and denominator. Probe whether the model could confuse a ball and a fruit. Use a hypothetical if every prediction matched.',
+'11–13 min • Add varied drawings. Avoid copying the exact test pictures. Keep both the first set and the test set unchanged.',
+'13–15 min • Compare the same tests. Celebrate explanations even if accuracy falls. A small class sample cannot establish reliability elsewhere.',
+'15–16 min • Read the fictional report aloud. Ask how a mistake about a person differs from a mistake about a drawing.',
+'16–19 min • Ask for partner talk before voting. Use Next case for the second vote. Draw out whose perspective is missing.',
+'19–21 min • Rehearse “I would let AI … because … but a person should …”. Link to ethical, informed citizens.',
+'21–23 min • Allow independent thinking. Optional word bank and oral rehearsal. Keep this screen open until pupils submit.',
+'23–24 min • Ask for volunteers before each reveal. Discuss wrong answers without naming pupils. Ask what evidence would change a decision.',
+'24–25 min • Compare confidence with answers. Ask for one justified decision. Close the room when finished.'
+]
+let draft=[],ratings=[],showAnswer=false,sending=false
+const phase=()=>step<4?0:step<12?1:2
+const tag=i=>`<span class="phase p${i}"><i>${['●','◆','▲'][i]}</i> ${goals[i][0]}</span>`
+const title=s=>`<h1>${s}</h1>`
+const promptBox=s=>`<p class=prompt>${s}</p>`
+const tile=(a,b,i=0)=>`<article class="tile tint${i}"><h2>${a}</h2><p>${b}</p></article>`
+const grid=(...items)=>'<div class=grid>'+items.join('')+'</div>'
+const aside=(s,btn='Reveal')=>showAnswer?promptBox(s):`<div><button onclick="showAnswer=true;render()">${btn} ↓</button></div>`
+const hold=()=>`<section class=focus35><span class=tag>Sketch Lab</span><h1>Eyes on the board</h1><p lang=cy>Edrychwch ar y bwrdd.</p><div class=listen>Your next task will open here.</div></section>`
+function explain(){
+ switch(step){
+ case 2:return title('Which part uses AI?')+grid(tile('▶ &nbsp; Press play','The app plays the song you chose.'),tile('♫ &nbsp; Made for you','The app predicts a song you might like.',1))+aside('Artificial intelligence (AI) helps computers do tasks such as spotting patterns and making predictions. A music app can use your listening history to recommend a song.','What is AI?')
+ case 3:return title('What makes AI an emerging technology?')+grid(tile('In the past','A computer could recognise spoken words.'),tile('Today','AI can create speech that sounds like a real person.',1),tile('Tomorrow?','Could an AI tutor teach every pupil in their own language?',2))+promptBox('AI has been around for years. Its abilities and the ways we use it are still changing quickly.')
+ case 4:return title('How does a machine learn?')+'<p>Machine learning is a way to build AI using examples.</p>'+grid(tile('1 &nbsp; Example','A drawing gives the model information, or data.'),tile('2 &nbsp; Label','A category tells the model what the drawing represents.',1),tile('3 &nbsp; Prediction','Our model finds the closest drawing and uses its label.',2))+promptBox('How could two different objects look the same?')
+ case 5:return title('Which label would you choose?')+`<div class="grid demo"><div class=sketch>${svg([[126,37,66,57,34,112,32,175,65,220,110,232,150,230,199,206,220,153,216,98,175,53,126,37],[125,38,136,15,159,8,178,15,156,35,125,38],[86,91,77,102],[65,132,61,152]])}</div><div class=stack><p>Food &nbsp; / &nbsp; Transport &nbsp; / &nbsp; Sport</p>${aside('Food. I drew an orange. My drawing and its label make one training example.','Show my label')}</div></div>`+promptBox('If every food drawing is an orange, how might the model recognise a banana?')
+ case 7:return title('What have we taught our model?')+counts(first())+promptBox('Which objects are missing? Predict what the model will find difficult.')+'<p>Now draw something new. We’ll keep these test pictures separate.</p>'
+ case 9:return title('Why might the model get it wrong?')+scoreBox('First test',first(),tests())+grid(tile('Shape','An orange and a football can both look like a circle.'),tile('Training data','If most examples are footballs, what might happen?',1))+promptBox('What could we add to make the next round fairer?')
+ case 12:return report()
+ case 14:return title('When would you trust AI?')+grid(tile('Benefit','A practice quiz can give you feedback straight away.',1),tile('Risk','A system that counts goals could overlook a good goalkeeper.',2))+promptBox('I would let AI … because …<br>But a person should … because …')
+ }
+}
+function goalSlide(){
+ const end=step===17, options=['Confident','Nearly there','Need help']
+ const submitted=votes(17)
+ return title(question)+goals.map(([name,text],i)=>`<div class=goal>${tag(i)}<p>${text}</p>${!end?'':key?`<div class=summary>${options.map((o,j)=>`<span>${o} <b>${submitted.filter(x=>x.v[i]===j).length}</b></span>`).join('')}</div>`:`<div class=row>${options.map((o,j)=>`<button aria-pressed="${ratings[i]===j}" class="${ratings[i]===j?'on':''}" onclick="ratings[${i}]=${j};render()">${o}</button>`).join('')}</div>`}</div>`).join('')+(end?key?promptBox('Which example from today changed or strengthened your view?'):`<button class=purple ${goals.every((_,i)=>ratings[i]!==undefined)?'':'disabled'} onclick="send(ratings)">${submitted.length?'Update':'Send'} confidence</button>${submitted.length?'<p>✓ Response recorded</p>':''}`:'<p>Use your drawings as evidence when you decide.</p>')
+}
+const first=()=>data.filter(x=>x.t.startsWith('6-'))
+const extra=()=>data.filter(x=>x.t.startsWith('10-'))
+const tests=()=>votes(8)
+const all=()=>first().concat(extra())
+const counts=rows=>grid(...cats.map((c,i)=>tile(c+' · '+rows.filter(x=>x.v.c===i).length,ideas[i],i)))
+function model(rows){return rows.map(x=>({...x.v,f:feature(x.v.p)}))}
+function scoreBox(label,rows,checks){
+ if(!checks.length||!rows.length)return tile(label,'Waiting for training examples and test drawings.')
+ const trained=model(rows), hits=checks.filter(x=>guess(x.v.p,trained)?.c===x.v.c).length
+ const percent=Math.round(100*hits/checks.length)
+ return `<article class="tile tint1"><small>${label} · ${rows.length} examples</small><h2>${percent}%</h2><p>${hits} of ${checks.length} matched</p><progress value="${hits}" max="${checks.length}"></progress></article>`
+}
+function compare(){
+ const checks=tests()
+ if(key)return title('Did more examples help?')+grid(scoreBox('Before',first(),checks),scoreBox('After',all(),checks))+promptBox('Same test drawings. Different training data. What do the two scores tell us?')
+ if(!checks.length)return hold()
+ const result=rows=>cats[guess(checks[0].v.p,model(rows))?.c]||'No prediction'
+ return title('Your test drawing')+grid(tile('Before',result(first())),tile('After',result(all()),1))+promptBox('Your label was '+cats[checks[0].v.c]+'. Has the prediction changed?')
+}
+function sketches(){
+ const test=step===8, improve=step===10,rows=improve?all():first()
+ const heading=title(test?'Can you fool the model?':improve?'Improve the training data':'Train our model')
+ const instructions=test?'Draw a new object. Pick its true label so we can check the prediction.':improve?'Add different examples to a category the model found difficult.':'Pick a category. Draw one object. Send it, then draw another.'
+ if(key){
+  if(test)return heading+'<p>'+instructions+'</p>'+scoreBox('Live accuracy',first(),tests())+promptBox('What pattern might have confused the model?')
+  return heading+'<p>'+instructions+'</p>'+counts(rows)+`<div class="row spread"><h2>${improve?extra().length+' new examples':rows.length+' examples'}</h2><button onclick="galleryHidden=!galleryHidden;render()">${galleryHidden?'Show':'Hide'} gallery</button></div>`+(galleryHidden?'<p class=muted>Draw objects only. Leave out names and words.</p>':'<div class=gallery>'+rows.slice().reverse().map(x=>`<button onclick="inspect(${data.indexOf(x)})">${svg(x.v.p)}${cats[x.v.c]}</button>`).join('')+'</div>')
+ }
+ const match=test&&tests().length&&guess(tests()[0].v.p,model(first()))
+ const own=improve?extra():first()
+ return heading+'<p>'+instructions+'</p>'+ `<div class=grid><canvas id=pad width=512 height=512 aria-label="Sketch here"></canvas><div class=stack style="align-content:center"><div class=row>${cats.map((c,i)=>`<button class="${cat===i?'on':''}" onclick="cat=${i};render()">${c}${test?'':' · '+own.filter(x=>x.v.c===i).length}</button>`).join('')}</div><p>Ideas — ${ideas[cat]}</p><div class=row><button onclick="lines.pop();paint()">Undo</button><button onclick="lines=[];paint()">Clear</button></div><button class=purple onclick="submitSketch()">${test?(match?'Replace test drawing':'Test my drawing'):'Send example'} →</button>${match?`<div class="panel mint"><h2>Prediction: ${cats[match.c]}</h2>Closest match • You chose ${cats[tests()[0].v.c]}<div style="width:80px">${svg(match.p)}</div></div>`:test?'Only your latest test counts.':own.length+' examples sent this round. No names or words.'}</div></div>`
+}
+async function submitSketch(){
+ const p=lines.filter(l=>l.length>=4)
+ if(!p.length)return say('Draw an object first.')
+ if(sending)return
+ sending=true
+ const old=step, task=crypto.randomUUID()
+ try{
+  const saved=await sync('send',{val:{p,c:cat},task})
+  if(saved&&step===old){lines=[];render();say('Sketch received ✓')}
+ }finally{sending=false}
+}
+const boardValue=t=>votes(t)[0]?.v||0
+function decide(){
+ const i=boardValue('case'),task='13-'+i,v=votes(task),picked=v[0]?.v
+ const [heading,claim,clue]=i===0?['Team selection','“I’ve dropped Sam from the team. Zero goals this season.”','Sam is the goalkeeper and saved two penalties last week.']:['Personalised practice','“I’ve made a quiz on the questions you missed.”','The quiz gives instant feedback, but it only offers easier questions.']
+ return title(heading)+`<section class="panel purple"><h2>${claim}</h2></section><p>${clue}</p>`+grid(...['Accept','Challenge','Overrule'].map((w,j)=>key?tile(w,v.filter(x=>x.v===j).length+' votes',j):`<button class="choice ${picked===j?'on':''}" onclick="sync('send',{val:${j},task:'${task}'})">${w}<small>${['Let it stand','Ask for evidence','Change it'][j]}</small></button>`))+promptBox('What did the system consider? What did it miss?')+(key?`<div><button onclick="sync('case',{val:${1-i}})">${i?'Previous':'Next'} case</button></div>`:picked!==undefined?'<p>✓ Vote saved</p>':'')
+}
+const bank=['labels','patterns','prediction','examples','instructions']
+const fields=[
+ ['AI stands for',['Automatic internet','Artificial intelligence','Artificial information'],1],
+ ['Which feature uses AI?',['a personalised song suggestion','A volume slider','A play button'],0],
+ ['Machine learning uses',bank,3],
+ ['Our model looks for',bank,1],
+ ['It uses the closest match to make a',bank,2],
+ ['A benefit of an AI quiz is',['a guaranteed better grade','perfect results','quick feedback'],2],
+ ['A risk of a team selector is',['checking too many opinions','missing important information','having a coach present'],1]]
+const prompts=['Where have you used this feature?','What did our model compare?','Which decision needs a human check?']
+function gapPage(){
+ const review=step===16,answered=votes(15),mine=answered[0]?.v,level=boardValue('reveal')
+ if(!key&&!review&&mine&&draft.length===0)draft=mine.slice()
+ const word=j=>{
+  let [label,items,right]=fields[j]
+  if(!review&&!key)return `<select aria-label="${label}" onchange="draft[${j}]=Number(this.value)"><option disabled ${draft[j]===undefined?'selected':''}>Choose…</option>${items.map((item,k)=>`<option value="${k}" ${draft[j]===k?'selected':''}>${item}</option>`).join('')}</select>`
+  if(!review||level<=[0,0,1,1,1,2,2][j])return '<b class=blank>_______</b>'
+  let result=key?(answered.length?Math.round(100*answered.filter(x=>x.v[j]===right).length/answered.length)+'% correct':'No responses'):mine?(mine[j]===right?'✓ Correct':'You chose '+items[mine[j]]):''
+  return `<strong class=answer>${items[right]}</strong> <span class=mark>${result}</span>`
+ }
+ const group=(i,body)=>`<section class="gap tint${i}">${tag(i)}<div>${body}</div></section>`
+ return `<div class="row spread"><h2>${review?'What have we learnt?':'Complete the gaps'}</h2>${key?'<b>'+answered.length+' / '+votes('join').length+' submitted</b>':''}</div>`+
+ group(0,`AI stands for ${word(0)}. One example of AI is ${word(1)}.`)+
+ group(1,`Machine learning uses ${word(2)}. Our model looks for ${word(3)} to make a ${word(4)}.`)+
+ group(2,`An AI quiz can give ${word(5)}. A risk of using AI to pick a team is ${word(6)}.`)+
+ (review?(level?promptBox(prompts[level-1]):'<p>Who would like to explain the first answer?</p>')+(key?`<div class=row>${level?'<button onclick="sync(\'reveal\',{val:0})">Hide answers</button>':''}${level<3?`<button class=purple onclick="sync('reveal',{val:${level+1}})">Reveal · ${goals[level][0]}</button>`:''}</div>`:''):
+ (key?'':`<div class="row spread"><details><summary>Word bank</summary>${bank.join(' • ')}</details><button class=purple onclick="submitGaps()">${mine?'Update':'Submit'} answers</button></div>${mine?'<p>✓ Answers submitted</p>':''}`)+promptBox('Would you trust AI to choose the team? Give a reason.'))
+}
+function submitGaps(){if(!fields.every((_,i)=>draft[i]!==undefined))return say('Choose an answer for each gap.');send(draft)}
+function content(){
+ if(step===0)return arrive()
+ if(step===17||(step===1&&key))return goalSlide()
+ if([6,8,10].includes(step))return sketches()
+ if(step===11)return compare()
+ if(step===13)return decide()
+ if([15,16].includes(step))return gapPage()
+ return key?explain():hold()
+}
+function go(n){if(n===8&&[6,7].includes(step)&&!first().length)return say('Collect a training drawing first.');sync('go',{step:n})}
+function note(){pop.innerHTML='<div class=stack><h2>'+titles[step]+'</h2><p>'+notes[step]+'</p><button onclick="pop.close()">Close</button></div>';pop.showModal()}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>say('Use the browser full-screen option.'))}
+function support(){
+ pop.innerHTML='<div class=stack><h2>Word help</h2><p><b>Data</b> — information, like our drawings.</p><p><b>Label</b> — a name for a group, like Food.</p><p><b>Training</b> — giving the model examples to learn from.</p><p><b>Prediction</b> — the model’s best guess.</p><button onclick="pop.close()">Back to my task</button></div>'
+ pop.showModal()
+}
 function render(){
-let scroll=document.querySelector('.gallery')?.scrollTop||0
-statusBox.innerHTML=key?`<small>${votes('join').length} joined</small><span class=tag>Room ${code}</span><button onclick="end()">End lesson</button>`:`<span class=tag>Room ${code}</span><button onclick="leave()">Leave</button>`
-stage.innerHTML=(lessons[step]||step===12)?teachSlide():(step?`<div><span class=tag>${tasks[step]} • ${step<3?'AI basics':step<5?'Data & patterns':cases[step]?'Ethical decisions':'Digital citizenship'}</span></div>`:'')+content()
-if(document.querySelector('.gallery'))document.querySelector('.gallery').scrollTop=scroll
-pad()
-if(key){
-nav.style.display='flex'
-let position=order.indexOf(step)
-nav.innerHTML=`<button ${position?'':'disabled'} onclick="go(${order[position-1]})">← Back</button><select aria-label="Choose slide" onchange="go(+this.value)">${order.map((n,i)=>`<option value="${n}" ${n===step?'selected':''}>${i+1} / ${order.length} · ${tasks[n]}</option>`).join('')}</select><button class=lime onclick="${step===15?'end()':'go('+order[position+1]+')'}">${nextText[position]} →</button>`
-}}
+ const scroll=document.querySelector('.gallery')?.scrollTop||0
+ statusBox.innerHTML=key?`<small>${votes('join').length} joined</small><span class=tag>Room ${code}</span><button onclick="full()" title="Full screen" aria-label="Full screen">⛶</button><button onclick="end()">End lesson</button>`:`<span class=tag>Room ${code}</span><button onclick="support()">Word help</button><button onclick="leave()">Leave</button>`
+ stage.innerHTML=(key&&step>1&&step<15?'<div>'+tag(phase())+'</div>':'')+content()
+ if(document.querySelector('.gallery'))document.querySelector('.gallery').scrollTop=scroll
+ pad()
+ if(key){
+ nav.style.display='flex'
+ nav.innerHTML=`<button ${step?'':'disabled'} onclick="go(${step-1})">← Back</button><div class=row><select aria-label="Choose slide" onchange="go(+this.value)">${titles.map((t,i)=>`<option value="${i}" ${i===step?'selected':''}>${i+1} / 18 · ${t}</option>`).join('')}</select><button onclick="note()">Notes</button></div><button class=lime onclick="${step===17?'end()':step===13&&!boardValue('case')?"sync('case',{val:1})":'go('+ (step+1)+')'}">${step===13&&!boardValue('case')?'Next case':next[step]} →</button>`
+ }}
 if(code&&!/^\d{6}$/.test(code))code=''
 if(code){stage.innerHTML='<h2>Connecting…</h2>';sync(key?'poll':'join')}else home()
 setInterval(()=>sync(),1600)

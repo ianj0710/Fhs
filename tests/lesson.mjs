@@ -30,19 +30,46 @@ test('room permissions, complete lesson sequence, submissions and deletion',asyn
  const sketch={c:1,p:[[1,1,20,20,80,60]]}
  const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8')
  const order=JSON.parse(html.match(/const order=(\[.*?\])/)[1])
- assert.equal(order.length,21)
+ assert.equal(order.length,18)
  for(const step of order){
   await call({...teacher,op:'go',step})
   assert.equal((await call({...pupil,op:'poll'})).step,step)
-  if(step===3||step===4){
+  if(step===6||step===10){
+   const draw=task=>call({...pupil,op:'send',task,step,val:sketch})
+   let token=crypto.randomUUID()
+   await draw(token);await draw(token)
+   await draw(crypto.randomUUID())
+   const rows=(await board()).data.filter(row=>row.t.startsWith(step+'-'))
+   assert.equal(rows.length,2)
+   assert.equal(rows[0].v.c,rows[1].v.c)
+  }else if(step===8){
    assert.ok((await send(step,{c:0,p:[['bad',1]]})).error)
    const x=await send(step,sketch)
-   if(step===4)assert.deepEqual(x.data.find(row=>row.t==='sample').v,sketch)
-   else assert.deepEqual((await board()).data.find(row=>row.t==='3-1').v,sketch)
-  }else if([0,1,5,13,14,6,7,8,9,11].includes(step)){
-   await send(step,0)
-   await send(step,1)
-   assert.deepEqual((await board()).data.filter(row=>row.t===String(step)).map(row=>row.v),[1])
+   assert.equal(x.data.filter(row=>row.t.startsWith('6-')).length,2)
+   assert.deepEqual(x.data.find(row=>row.t==='8').v,sketch)
+  }else if(step===11){
+   const rows=(await call({...pupil,op:'poll'})).data
+   for(const prefix of ['6-','10-'])assert.equal(rows.filter(x=>x.t.startsWith(prefix)).length,2)
+   assert.deepEqual(rows.find(x=>x.t==='8').v,sketch)
+  }else if(step===13){
+   for(const val of [0,1]){
+    await call({...teacher,op:'case',val})
+    await call({...pupil,op:'send',step,val,task:'13-'+val})
+   }
+   assert.equal((await board()).data.filter(x=>x.t.startsWith('13-')).length,2)
+  }else if(step===15){
+   assert.ok((await send(step,[0])).error)
+   const answers=[1,0,3,1,2,2,1]
+   await send(step,answers)
+   assert.deepEqual((await board()).data.find(x=>x.t==='15').v,answers)
+  }else if(step===16){
+   await call({...teacher,op:'reveal',val:2})
+   assert.equal((await call({...pupil,op:'poll'})).data.find(x=>x.t==='reveal').v,2)
+  }else if(step===17){
+   assert.ok(!(await send(step,[2,1,0])).error)
+  }else if(step===0){
+   await send(step,0);await send(step,1)
+   assert.deepEqual((await board()).data.filter(row=>row.t==='0').map(row=>row.v),[1])
   }else assert.ok((await send(step,0)).error)
  }
  assert.ok((await call({...teacher,op:'close'})).closed)

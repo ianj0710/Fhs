@@ -25,30 +25,57 @@ const r=await q('SELECT * FROM rooms WHERE code=? AND expires>?',code,now).first
 if(!r)return err('Room closed or code incorrect')
 let teacher=r.secret===key
 if(key&&!teacher)return err('Room closed or code incorrect')
+// During most pupil activities the display only changes on a new slide or a submission.
+if(!teacher&&op==='poll'&&body.cacheStep===r.step&&![13,16].includes(r.step))return json({unchanged:true})
 if(teacher&&op==='close'){await db.batch([q('DELETE FROM entries WHERE code=?',code),q('DELETE FROM rooms WHERE code=?',code)]);return json({closed:true})}
-if(teacher&&op==='go'&&Number.isInteger(step)&&step>=0&&step<=20){
-await q('UPDATE rooms SET step=? WHERE code=?',step,code).run();r.step=step
+if(teacher&&op==='go'&&Number.isInteger(step)&&step>=0&&step<18){
+ await q('UPDATE rooms SET step=? WHERE code=?',step,code).run()
+ r.step=step
 }
 if(!teacher&&op==='join')await q("INSERT OR IGNORE INTO entries VALUES(?,?,'join','1')",code,id).run()
+const save=(uid,t,v)=>q('INSERT OR REPLACE INTO entries VALUES(?,?,?,?)',code,uid,t,JSON.stringify(v)).run()
+const option=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max
+if(teacher&&op==='reveal'&&r.step===16&&option(val,3))await save('board','reveal',val)
+if(teacher&&op==='case'&&r.step===13&&option(val,1))await save('board','case',val)
 if(!teacher&&op==='send'){
-if(!await q("SELECT uid FROM entries WHERE code=? AND uid=? AND task='join'",code,id).first())return err('Join this room first.')
-if(r.step!==step)return err('Activity has changed')
-let draw=step===3||step===4
-if(draw){
-if(!val||![0,1,2].includes(val.c)||!Array.isArray(val.p)||!val.p.length||!val.p.every(l=>Array.isArray(l)&&l.length>=4&&l.length%2===0&&l.every(n=>Number.isInteger(n)&&n>=0&&n<=255)))return err('Try a simpler sketch')
-}else if(![0,1,5,6,7,8,9,11,13,14].includes(step)||!Number.isInteger(val)||val<0||val>(step===0?20:step>=6&&step<=9?1:2))return err('Invalid choice')
-await q('INSERT OR REPLACE INTO entries VALUES(?,?,?,?)',code,id,step===3?'3-'+val.c:String(step),JSON.stringify(draw?{c:val.c,p:val.p}:val)).run()
+ if(r.step!==step)return err('Activity has changed')
+ if(!await q("SELECT uid FROM entries WHERE code=? AND uid=? AND task='join'",code,id).first())return err('Join this room first.')
+ let name=String(step),value=val
+ if([6,8,10].includes(step)){
+  if(!val||!option(val.c,2)||!Array.isArray(val.p)||!val.p.length||!val.p.every(l=>Array.isArray(l)&&l.length>=4&&l.length%2===0&&l.every(n=>option(n,255))))return err('Try a simpler sketch')
+  value={c:val.c,p:val.p}
+  if(step!==8){
+   if(!/^[a-f0-9-]{36}$/.test(task))return err('Invalid drawing')
+   name=step+'-'+task
+   const count=await q('SELECT COUNT(*) AS n FROM entries WHERE code=? AND uid=? AND task LIKE ?',code,id,step+'-%').first()
+   if(count.n>=30)return err('30 sketches sent this round. Discuss the examples with a partner.')
+  }
+ }else if(step===13){
+  const current=await q("SELECT val FROM entries WHERE code=? AND uid='board' AND task='case'",code).first()
+  if(task!=='13-'+(current?.val||'0')||!option(val,2))return err('Activity has changed')
+  name=task
+ }else if(step===15||step===17){
+  const bounds=step===15?[2,2,4,4,4,2,2]:[2,2,2]
+  if(!Array.isArray(val)||val.length!==bounds.length||!bounds.every((m,i)=>option(val[i],m)))return err('Complete each answer first.')
+ }else if(step!==0||!option(val,20))return err('Invalid choice')
+ await save(id,name,value)
 }
-if(teacher&&op==='remove'&&/^3-[012]$/.test(task))await q('DELETE FROM entries WHERE code=? AND uid=? AND task=?',code,val,task).run()
-let rows=(await (teacher?q('SELECT * FROM entries WHERE code=?',code):q('SELECT * FROM entries WHERE code=? AND uid=?',code,id)).all()).results
-let data=rows.map(x=>({u:x.uid,t:x.task,v:JSON.parse(x.val)}))
-if(!teacher&&r.step===4&&data.some(x=>x.t==='4')){
-const samples=(await q("SELECT val FROM entries WHERE code=? AND task LIKE '3-%'",code).all()).results
-data.push(...samples.map(x=>({t:'sample',v:JSON.parse(x.val)})))
+if(teacher&&op==='remove'&&/^(6|10)-[a-f0-9-]{36}$/.test(task))await q('DELETE FROM entries WHERE code=? AND uid=? AND task=?',code,val,task).run()
+// Only send class drawings when a view needs them. Other pupils' votes stay private.
+const active=[6,7,8,9,10,11].includes(r.step)
+const visible=teacher?"code=?":"code=? AND (uid=? OR uid='board')"
+const params=teacher?[code]:[code,id]
+const filter=active?'':" AND task NOT LIKE '6-%' AND task NOT LIKE '10-%' AND task!='8'"
+const result=await q('SELECT uid,task,val FROM entries WHERE '+visible+filter+' ORDER BY rowid',...params).all()
+let data=result.results.map(x=>({u:x.uid,t:x.task,v:JSON.parse(x.val)}))
+if(!teacher&&[8,11].includes(r.step)&&data.some(x=>x.t==='8')){
+ const extra=r.step===11?" OR task LIKE '10-%'":""
+ const samples=await q("SELECT task,val FROM entries WHERE code=? AND (task LIKE '6-%'"+extra+") ORDER BY rowid",code).all()
+ data=data.filter(x=>!x.t.startsWith('6-')&&!x.t.startsWith('10-'))
+ data.push(...samples.results.map(x=>({t:x.task,v:JSON.parse(x.val)})))
 }
 return json({step:r.step,data})
 }
-
 // Explicit entry point shared by Pages advanced mode and Workers.
 export default {
  async fetch(request, env) {
