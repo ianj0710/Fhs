@@ -41,7 +41,7 @@ if(!teacher&&op==='send'){
  if(r.step!==step)return err('Activity has changed')
  if(!await q("SELECT uid FROM entries WHERE code=? AND uid=? AND task='join'",code,id).first())return err('Join this room first.')
  let name=String(step),value=val
- if([6,8,10].includes(step)){
+ if([6,8].includes(step)){
   if(!val||!option(val.c,2)||!Array.isArray(val.p)||!val.p.length||!val.p.every(l=>Array.isArray(l)&&l.length>=4&&l.length%2===0&&l.every(n=>option(n,255))))return err('Try a simpler sketch')
   value={c:val.c,p:val.p}
   if(step!==8){
@@ -62,15 +62,14 @@ if(!teacher&&op==='send'){
 }
 if(teacher&&op==='remove'&&/^(6|10)-[a-f0-9-]{36}$/.test(task))await q('DELETE FROM entries WHERE code=? AND uid=? AND task=?',code,val,task).run()
 // Only send class drawings when a view needs them. Other pupils' votes stay private.
-const active=[6,7,8,9,10,11].includes(r.step)
+const active=[6,7,8,9,11].includes(r.step)
 const visible=teacher?"code=?":"code=? AND (uid=? OR uid='board')"
 const params=teacher?[code]:[code,id]
 const filter=active?'':" AND task NOT LIKE '6-%' AND task NOT LIKE '10-%' AND task!='8'"
 const result=await q('SELECT uid,task,val FROM entries WHERE '+visible+filter+' ORDER BY rowid',...params).all()
 let data=result.results.map(x=>({u:x.uid,t:x.task,v:JSON.parse(x.val)}))
 if(!teacher&&[8,11].includes(r.step)&&data.some(x=>x.t==='8')){
- const extra=r.step===11?" OR task LIKE '10-%'":""
- const samples=await q("SELECT task,val FROM entries WHERE code=? AND (task LIKE '6-%'"+extra+") ORDER BY rowid",code).all()
+ const samples=await q("SELECT task,val FROM entries WHERE code=? AND task LIKE '6-%' ORDER BY rowid",code).all()
  data=data.filter(x=>!x.t.startsWith('6-')&&!x.t.startsWith('10-'))
  data.push(...samples.results.map(x=>({t:x.task,v:JSON.parse(x.val)})))
 }

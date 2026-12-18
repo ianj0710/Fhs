@@ -53,6 +53,21 @@ p{font-size:clamp(19px,min(2.25vw,3.75vh),34px);line-height:1.34}
  .mlBoard{gap:1.5vh}.mlBoard p,.mlBoard h2{font-size:clamp(20px,3.4vh,28px)}
  .mlCard svg{height:19vh}.mlBoard .row{padding:9px 16px}
 }
+.shelves{display:grid;gap:1.2vh}
+.shelf{display:grid;grid-template-columns:1.5fr repeat(5,1fr);align-items:center;gap:1vw;border-radius:18px;padding:1vh 1.3vw}
+.shelf h2{margin:0;font-size:clamp(19px,2.3vw,38px)}
+.shelf figure{margin:0;background:white;border-radius:12px;text-align:center;font-size:clamp(15px,1.3vw,24px);font-weight:bold;padding:3px}
+.shelf svg{display:block;margin:auto;height:clamp(54px,9vh,125px);width:100%}
+.retestPic{width:min(200px,24vh);background:white;border:2px dashed var(--v);border-radius:20px}
+.retestPic svg{display:block;width:100%}
+main:has(.shelves){gap:1.6vh;padding:1.5vh 0}
+main:has(.shelves) .prompt{padding:1.4vh 2vw;font-size:clamp(19px,1.8vw,32px)}
+@media(max-width:760px){
+.shelf{grid-template-columns:repeat(5,1fr);padding:7px}
+.shelf h2{grid-column:1/-1;font-size:17px}
+.shelf figure{font-size:clamp(10px,2.7vw,15px);padding:2px;overflow-wrap:anywhere}
+.shelf svg{height:13vw}
+}
 </style>
 <header><div class=logo><i>✳</i>Sketch Lab</div><div id=status class=row></div></header><main id=stage></main><footer id=nav hidden style="display:none"></footer><div id=notice role=status></div><dialog id=pop></dialog>
 <script>
@@ -155,8 +170,8 @@ l.push(x,y);paint()}
 c.onpointerdown=e=>{if(e.isPrimary){c.setPointerCapture(e.pointerId);lines.push([]);point(e)}};c.onpointermove=e=>{if(e.isPrimary)point(e)}}
 function copyLink(){if(navigator.clipboard)navigator.clipboard.writeText(link()).then(()=>say('Link copied'),()=>prompt('Copy link',link()));else prompt('Copy link',link())}
 const order=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]
-const titles=['Arrival','Our question','What is AI?','Emerging technology','How machines learn','Model a sketch','Train','Inspect the data','Test','Explain the errors','Improve','Compare results','News 2035','School decisions','Weigh the evidence','Complete the gaps','Discuss answers','Review objectives']
-const next=['Our question','What is AI?','Explore change','How AI learns','Your turn','Open drawing','Inspect the data','Open test','Discuss results','Open round two','Compare scores','Go live','Open decisions','Weigh the evidence','Open gap-fill','Review answers','Revisit goals','End lesson']
+const titles=['Arrival','Our question','What is AI?','Emerging technology','How machines learn','Model a sketch','Train','Inspect the data','Test','Explain the errors','Sketch library','Retest and compare','News 2035','School decisions','Weigh the evidence','Complete the gaps','Discuss answers','Review objectives']
+const next=['Our question','What is AI?','Explore change','How AI learns','Your turn','Open drawing','Inspect the data','Open test','Discuss results','Add sketch library','Open retest','Go live','Open decisions','Weigh the evidence','Open gap-fill','Review answers','Revisit goals','End lesson']
 const goals=[['Identify','I can name a use of AI and say what it does.'],['Explain','I can explain how a model learns from examples.'],['Evaluate','I can give a benefit and a risk, then justify my decision.']]
 const question='How does AI learn, and can we trust it?'
 const notes=[
@@ -170,8 +185,8 @@ const notes=[
 '9 min • Which label is underrepresented? Have we drawn too many examples of one thing? Connect to data and computational thinking.',
 '9–11 min • Ask for one fresh drawing per pupil. The intended label checks the guess. It does not influence the prediction.',
 '11 min • Ask for a numerator and denominator. Probe whether the model could confuse a ball and a fruit. Use a hypothetical if every prediction matched.',
-'11–13 min • Add varied drawings. Avoid copying the exact test pictures. Keep both the first set and the test set unchanged.',
-'13–15 min • Compare the same tests. Celebrate explanations even if accuracy falls. A small class sample cannot establish reliability elsewhere.',
+'11–13 min • We’ve added five examples per category. Ask partners to point to a possible match and predict the label. Open the retest when ready.',
+'13–15 min • Ask pupils to press Retest my drawing. Reveal class scores when ready. Both scores include every original test, even if a pupil has not clicked yet. Celebrate explanations even if accuracy falls. A small class sample cannot establish reliability elsewhere.',
 '15–16 min • Read the fictional report aloud. Ask how a mistake about a person differs from a mistake about a drawing.',
 '16–19 min • Ask for partner talk before voting. Use Next case for the second vote. Draw out whose perspective is missing.',
 '19–21 min • Rehearse “I would let AI … because … but a person should …”. Link to ethical, informed citizens.',
@@ -219,8 +234,8 @@ function explain(){
  case 3:return title('What makes AI an emerging technology?')+grid(tile('In the past','A computer could recognise spoken words.'),tile('Today','AI can create speech that sounds like a real person.',1),tile('Tomorrow?','Could an AI tutor teach every pupil in their own language?',2))+promptBox('AI has been around for years. Its abilities and the ways we use it are still changing quickly.')
  case 4:return learningDemo()
  case 5:return title('Which label would you choose?')+`<div class="grid demo"><div class=sketch>${svg([[126,37,66,57,34,112,32,175,65,220,110,232,150,230,199,206,220,153,216,98,175,53,126,37],[125,38,136,15,159,8,178,15,156,35,125,38],[86,91,77,102],[65,132,61,152]])}</div><div class=stack><p>Food &nbsp; / &nbsp; Transport &nbsp; / &nbsp; Sport</p>${aside('Food. I drew an orange. My drawing and its label make one training example.','Show my label')}</div></div>`+promptBox('If every food drawing is an orange, how might the model recognise a banana?')
- case 7:return title('What have we taught our model?')+counts(first())+promptBox('Which objects are missing? Predict what the model will find difficult.')+'<p>Now draw something new. We’ll keep these test pictures separate.</p>'
- case 9:return title('Why might the model get it wrong?')+scoreBox('First test',first(),tests())+grid(tile('Shape','An orange and a football can both look like a circle.'),tile('Training data','If most examples are footballs, what might happen?',1))+promptBox('What could we add to make the next round fairer?')
+ case 7:return title('What have we taught our model?')+counts(first())+promptBox('If I draw an orange, which label might the model choose? Why?')+'<p>Now draw something new. We’ll keep these test pictures separate.</p>'
+ case 9:return title('Why might the model get it wrong?')+scoreBox('First test',first(),tests())+grid(tile('Shape','An orange and a football can both look like a circle.'),tile('Training data','If most examples are footballs, what might happen?',1))+promptBox('How could we help our AI make better predictions?')
  case 12:return report()
  case 14:return title('When would you trust AI?')+grid(tile('Benefit','A practice quiz can give you feedback straight away.',1),tile('Risk','A system that counts goals could overlook a good goalkeeper.',2))+promptBox('I would let AI … because …<br>But a person should … because …')
  }
@@ -231,9 +246,40 @@ function goalSlide(){
  return title(question)+goals.map(([name,text],i)=>`<div class=goal>${tag(i)}<p>${text}</p>${!end?'':key?`<div class=summary>${options.map((o,j)=>`<span>${o} <b>${submitted.filter(x=>x.v[i]===j).length}</b></span>`).join('')}</div>`:`<div class=row>${options.map((o,j)=>`<button aria-pressed="${ratings[i]===j}" class="${ratings[i]===j?'on':''}" onclick="ratings[${i}]=${j};render()">${o}</button>`).join('')}</div>`}</div>`).join('')+(end?key?promptBox('Which example from today changed or strengthened your view?'):`<button class=purple ${goals.every((_,i)=>ratings[i]!==undefined)?'':'disabled'} onclick="send(ratings)">${submitted.length?'Update':'Send'} confidence</button>${submitted.length?'<p>✓ Response recorded</p>':''}`:'<p>Use your drawings as evidence when you decide.</p>')
 }
 const first=()=>data.filter(x=>x.t.startsWith('6-'))
-const extra=()=>data.filter(x=>x.t.startsWith('10-'))
+
 const tests=()=>votes(8)
-const all=()=>first().concat(extra())
+// These sketches use the same coordinate system as pupil submissions.
+function buildLibrary(){
+ const o=(x,y,r,h=r)=>Array.from({length:33},(_,i)=>[Math.round(x+r*Math.cos(i*Math.PI/16)),Math.round(y+h*Math.sin(i*Math.PI/16))]).flat()
+ const groups=[
+ [
+ ['Orange',o(128,143,92,90),[126,55,147,26,182,21,165,44,126,55],[75,105,70,114],[88,122,86,127]],
+ ['Banana',[39,49,58,48,62,84,88,121,126,142,174,146,222,125,207,164,179,190,144,205,105,203,68,182,42,142,35,92,44,63,39,49],[52,98,75,144,112,170,162,176,200,154]],
+ ['Apple',[128,77,91,58,56,67,34,99,36,150,57,198,86,227,127,215,164,225,191,207,216,161,223,110,209,78,182,62,155,65,128,77],[128,77,123,48,105,26],[127,57,152,26,185,24,165,50,127,57]],
+ ['Pizza',[42,62,93,37,150,35,210,58,135,228,42,62],[54,84,100,62,149,60,199,80],o(108,102,16),o(157,91,12),o(136,150,13)],
+ ['Ice cream',[65,113,129,235,190,113,65,113],[65,113,52,96,59,64,84,36,126,23,166,32,188,53,202,85,190,113],[90,116,152,182],[164,115,108,185]]
+ ],[
+ ['Bike',o(66,163,45),o(190,163,45),[66,163,105,91,135,163,66,163],[135,163,169,92,105,91],[190,163,162,66,193,62],[105,91,99,73],[77,73,117,73]],
+ ['Bus',[22,165,22,80,36,58,199,58,230,113,230,165,206,165],[159,165,95,165],[24,113,229,113],[74,60,74,113],[124,59,124,113],[176,59,176,113],o(71,169,23),o(183,169,23)],
+ ['Plane',[128,15,142,42,144,92,232,147,232,166,144,140,140,199,171,223,170,237,128,226,86,237,85,223,116,199,111,140,24,166,24,147,112,92,114,42,128,15]],
+ ['Car',[20,168,23,118,68,109,99,64,165,64,198,111,232,121,236,168,209,168],[157,168,97,168],[68,109,198,111],[132,65,132,110],o(71,170,25),o(183,170,25)],
+ ['Boat',[22,161,234,161,198,211,56,211,22,161],[119,160,119,23,36,140,119,140],[136,45,216,139,137,139,136,45]]
+ ],[
+ ['Football',o(128,128,100),[128,84,170,114,154,164,102,164,86,114,128,84,128,29],[86,114,33,96],[170,114,223,96],[102,164,72,210],[154,164,184,210]],
+ ['Racket',o(128,88,65,71),[89,145,122,184,122,236,135,236,135,184,167,145],[104,24,104,151],[151,24,151,151],[69,63,187,63],[68,110,188,110]],
+ ['Rugby ball',o(128,128,108,64),[62,79,72,126,62,178],[194,79,184,126,194,178],[92,117,164,117],[110,105,110,129],[128,105,128,129],[146,105,146,129]],
+ ['Basketball',o(128,128,100),[28,128,228,128],[128,28,128,228],[62,54,88,94,93,128,86,167,62,202],[194,54,168,94,163,128,170,167,194,202]],
+ ['Bat',[95,20,161,20,161,154,139,174,139,234,117,234,117,174,95,154,95,20],[96,128,160,128],[117,189,139,189]]
+ ]]
+ return groups.flatMap((items,c)=>items.map(([name,...p])=>({name,v:{c,p}})))
+}
+const library=buildLibrary()
+const all=()=>first().concat(library)
+function librarySlide(){
+ const rows=cats.map((label,c)=>'<section class="shelf tint'+c+'"><h2>'+label+'</h2>'+library.filter(x=>x.v.c===c).map(x=>'<figure>'+svg(x.v.p)+'<figcaption>'+x.name+'</figcaption></figure>').join('')+'</section>').join('')
+ return title('We’ve added '+library.length+' new sketches')+'<div class="shelves">'+rows+'</div>'+promptBox('Which new sketch looks most like your test drawing? Will the prediction change?')
+}
+
 const counts=rows=>grid(...cats.map((c,i)=>tile(c+' · '+rows.filter(x=>x.v.c===i).length,ideas[i],i)))
 function model(rows){return rows.map(x=>({...x.v,f:feature(x.v.p)}))}
 function scoreBox(label,rows,checks){
@@ -244,21 +290,24 @@ function scoreBox(label,rows,checks){
 }
 function compare(){
  const checks=tests()
+ if(key&&!showAnswer)return title('Will the prediction change?')+grid(tile('1 · Predict','Tell your partner which label you expect.'),tile('2 · Retest','Press “Retest my drawing” on your screen.',1),tile('3 · Compare','Did the model pick the right label this time?',2))+'<div class="row spread"><p>'+checks.length+' original test drawings</p><p>Same drawings · 15 extra examples</p></div>'
  if(key)return title('Did more examples help?')+grid(scoreBox('Before',first(),checks),scoreBox('After',all(),checks))+promptBox('Same test drawings. Different training data. What do the two scores tell us?')
- if(!checks.length)return hold()
+ if(!checks.length)return title('Test with a partner')+promptBox('Choose a partner who sent a test drawing. Predict the label together, then compare the results on their screen.')
+ const pic='<div class=retestPic>'+svg(checks[0].v.p)+'</div>'
+ if(!showAnswer)return title('Same drawing, new examples')+'<div class="row">'+pic+'<div class=stack><p>You chose <b>'+cats[checks[0].v.c]+'</b>.</p><button class=purple onclick="showAnswer=true;render()">Retest my drawing →</button></div></div>'+promptBox('Will the prediction change? Tell a partner before you test.')
  const result=rows=>cats[guess(checks[0].v.p,model(rows))?.c]||'No prediction'
- return title('Your test drawing')+grid(tile('Before',result(first())),tile('After',result(all()),1))+promptBox('Your label was '+cats[checks[0].v.c]+'. Has the prediction changed?')
+ return title('Your test drawing')+pic+grid(tile('Before',result(first())),tile('After',result(all()),1))+promptBox('Your label was '+cats[checks[0].v.c]+'. Has the prediction changed?')
 }
 function sketches(){
- const test=step===8, improve=step===10,rows=improve?all():first()
- const heading=title(test?'Can you fool the model?':improve?'Improve the training data':'Train our model')
- const instructions=test?'Draw a new object. Pick its true label so we can check the prediction.':improve?'Add different examples to a category the model found difficult.':'Pick a category. Draw one object. Send it, then draw another.'
+ const test=step===8, rows=first()
+ const heading=title(test?'Can you fool the model?':'Train our model')
+ const instructions=test?'Draw a new object. Pick its true label so we can check the prediction.':'Pick a category. Draw one object. Send it, then draw another.'
  if(key){
   if(test)return heading+'<p>'+instructions+'</p>'+scoreBox('Live accuracy',first(),tests())+promptBox('What pattern might have confused the model?')
-  return heading+'<p>'+instructions+'</p>'+counts(rows)+`<div class="row spread"><h2>${improve?extra().length+' new examples':rows.length+' examples'}</h2><button onclick="galleryHidden=!galleryHidden;render()">${galleryHidden?'Show':'Hide'} gallery</button></div>`+(galleryHidden?'<p class=muted>Draw objects only. Leave out names and words.</p>':'<div class=gallery>'+rows.slice().reverse().map(x=>`<button onclick="inspect(${data.indexOf(x)})">${svg(x.v.p)}${cats[x.v.c]}</button>`).join('')+'</div>')
+  return heading+'<p>'+instructions+'</p>'+counts(rows)+`<div class="row spread"><h2>${rows.length+' examples'}</h2><button onclick="galleryHidden=!galleryHidden;render()">${galleryHidden?'Show':'Hide'} gallery</button></div>`+(galleryHidden?'<p class=muted>Draw objects only. Leave out names and words.</p>':'<div class=gallery>'+rows.slice().reverse().map(x=>`<button onclick="inspect(${data.indexOf(x)})">${svg(x.v.p)}${cats[x.v.c]}</button>`).join('')+'</div>')
  }
  const match=test&&tests().length&&guess(tests()[0].v.p,model(first()))
- const own=improve?extra():first()
+ const own=rows
  return heading+'<p>'+instructions+'</p>'+ `<div class=grid><canvas id=pad width=512 height=512 aria-label="Sketch here"></canvas><div class=stack style="align-content:center"><div class=row>${cats.map((c,i)=>`<button class="${cat===i?'on':''}" onclick="cat=${i};render()">${c}${test?'':' · '+own.filter(x=>x.v.c===i).length}</button>`).join('')}</div><p>Ideas — ${ideas[cat]}</p><div class=row><button onclick="lines.pop();paint()">Undo</button><button onclick="lines=[];paint()">Clear</button></div><button class=purple onclick="submitSketch()">${test?(match?'Replace test drawing':'Test my drawing'):'Send example'} →</button>${match?`<div class="panel mint"><h2>Prediction: ${cats[match.c]}</h2>Closest match • You chose ${cats[tests()[0].v.c]}<div style="width:80px">${svg(match.p)}</div></div>`:test?'Only your latest test counts.':own.length+' examples sent this round. No names or words.'}</div></div>`
 }
 async function submitSketch(){
@@ -310,7 +359,8 @@ function submitGaps(){if(!fields.every((_,i)=>draft[i]!==undefined))return say('
 function content(){
  if(step===0)return arrive()
  if(step===17||(step===1&&key))return goalSlide()
- if([6,8,10].includes(step))return sketches()
+ if(step===10)return librarySlide()
+ if([6,8].includes(step))return sketches()
  if(step===11)return compare()
  if(step===13)return decide()
  if([15,16].includes(step))return gapPage()
@@ -331,7 +381,7 @@ function render(){
  pad()
  if(key){
  nav.style.display='flex'
- nav.innerHTML=`<button ${step?'':'disabled'} onclick="${step===4&&demoStage?'demoMove('+(demoStage-1)+')':'go('+(step-1)+')'}">← Back</button><div class=row><select aria-label="Choose slide" onchange="go(+this.value)">${titles.map((t,i)=>`<option value="${i}" ${i===step?'selected':''}>${i+1} / 18 · ${t}</option>`).join('')}</select><button onclick="note()">Notes</button></div><button class=lime onclick="${step===4&&demoStage<3?'demoMove('+(demoStage+1)+')':step===17?'end()':step===13&&!boardValue('case')?"sync('case',{val:1})":'go('+ (step+1)+')'}">${step===4&&demoStage<3?demoActions[demoStage]:step===13&&!boardValue('case')?'Next case':next[step]} →</button>`
+ nav.innerHTML=`<button ${step?'':'disabled'} onclick="${step===4&&demoStage?'demoMove('+(demoStage-1)+')':'go('+(step-1)+')'}">← Back</button><div class=row><select aria-label="Choose slide" onchange="go(+this.value)">${titles.map((t,i)=>`<option value="${i}" ${i===step?'selected':''}>${i+1} / 18 · ${t}</option>`).join('')}</select><button onclick="note()">Notes</button></div><button class=lime onclick="${step===11&&!showAnswer?'showAnswer=true;render()':step===4&&demoStage<3?'demoMove('+(demoStage+1)+')':step===17?'end()':step===13&&!boardValue('case')?"sync('case',{val:1})":'go('+ (step+1)+')'}">${step===11&&!showAnswer?'Reveal class scores':step===4&&demoStage<3?demoActions[demoStage]:step===13&&!boardValue('case')?'Next case':next[step]} →</button>`
  }}
 if(code&&!/^\d{6}$/.test(code))code=''
 if(code){stage.innerHTML='<h2>Connecting…</h2>';sync(key?'poll':'join')}else home()

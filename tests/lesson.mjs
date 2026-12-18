@@ -34,7 +34,7 @@ test('room permissions, complete lesson sequence, submissions and deletion',asyn
  for(const step of order){
   await call({...teacher,op:'go',step})
   assert.equal((await call({...pupil,op:'poll'})).step,step)
-  if(step===6||step===10){
+  if(step===6){
    const draw=task=>call({...pupil,op:'send',task,step,val:sketch})
    let token=crypto.randomUUID()
    await draw(token);await draw(token)
@@ -47,9 +47,12 @@ test('room permissions, complete lesson sequence, submissions and deletion',asyn
    const x=await send(step,sketch)
    assert.equal(x.data.filter(row=>row.t.startsWith('6-')).length,2)
    assert.deepEqual(x.data.find(row=>row.t==='8').v,sketch)
+  }else if(step===10){
+   assert.ok((await send(step,sketch)).error)
+   assert.equal((await board()).data.filter(x=>x.t.startsWith('6-')).length,0)
   }else if(step===11){
    const rows=(await call({...pupil,op:'poll'})).data
-   for(const prefix of ['6-','10-'])assert.equal(rows.filter(x=>x.t.startsWith(prefix)).length,2)
+   assert.equal(rows.filter(x=>x.t.startsWith('6-')).length,2)
    assert.deepEqual(rows.find(x=>x.t==='8').v,sketch)
   }else if(step===13){
    for(const val of [0,1]){
