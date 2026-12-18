@@ -175,7 +175,7 @@ l.push(x,y);paint()}
 c.onpointerdown=e=>{if(e.isPrimary){c.setPointerCapture(e.pointerId);lines.push([]);point(e)}};c.onpointermove=e=>{if(e.isPrimary)point(e)}}
 function copyLink(){if(navigator.clipboard)navigator.clipboard.writeText(link()).then(()=>say('Link copied'),()=>prompt('Copy link',link()));else prompt('Copy link',link())}
 const order=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]
-const titles=['Arrival','Our question','What is AI?','Emerging technology','How machines learn','Model a sketch','Train','Inspect the data','Test','Explain the errors','Sketch library','Retest and compare','News 2035','School decisions','Weigh the evidence','Complete the gaps','Discuss answers','Review objectives']
+const titles=['Arrival','Our question','What is AI?','Emerging technology','How machines learn','Model a sketch','Train','Inspect the data','Test','Explore AI bias','Sketch library','Retest and compare','News 2035','School decisions','Weigh the evidence','Complete the gaps','Discuss answers','Review objectives']
 const next=['Our question','What is AI?','Explore change','How AI learns','Your turn','Open drawing','Inspect the data','Open test','Discuss results','Add sketch library','Open retest','Go live','Open decisions','Weigh the evidence','Open gap-fill','Review answers','Revisit goals','End lesson']
 const goals=[['Identify','I can name a use of AI and say what it does.'],['Explain','I can explain how a model learns from examples.'],['Evaluate','I can give a benefit and a risk, then justify my decision.']]
 const question='How does AI learn, and can we trust it?'
@@ -189,7 +189,7 @@ const notes=[
 '7–9 min • Allow 60–90 seconds. Encourage several different objects. No writing or personal information. Hide the gallery until ready.',
 '9 min • Which label is underrepresented? Have we drawn too many examples of one thing? Connect to data and computational thinking.',
 '9–11 min • Ask for one fresh drawing per pupil. The intended label checks the guess. It does not influence the prediction.',
-'11 min • Ask for a numerator and denominator. Probe whether the model could confuse a ball and a fruit. Use a hypothetical if every prediction matched.',
+'11 min • Ask how many predictions matched. An orange and a football can look alike. One mistake alone does not show bias. Imagine that only I drew the training examples. Whose drawings might match best? Ask whose examples we should add and how we could check that everyone benefits.',
 '11–13 min • We’ve added five examples per category. Ask partners to point to a possible match and predict the label. Open the retest when ready.',
 '13–15 min • Ask pupils to press Retest my drawing. Reveal class scores when ready. Both scores include every original test, even if a pupil has not clicked yet. Celebrate explanations even if accuracy falls. A small class sample cannot establish reliability elsewhere.',
 '15–16 min • Read the fictional report aloud. Ask how a mistake about a person differs from a mistake about a drawing.',
@@ -197,7 +197,7 @@ const notes=[
 '19–21 min • Rehearse “I would let AI … because … but a person should …”. Link to ethical, informed citizens.',
 '21–23 min • Ask everyone to submit the gaps, then prepare a reason for the quiz decision. They can use the word bank or rehearse aloud.',
 '23–24 min • Reveal Evaluate and give 10 seconds of silence. Open the vote. Everyone explains to a partner. Show results and invite two different views. Ask what happened in our test that supports each view. Any choice can be justified.',
-'24–25 min • After the confidence check, reveal the fictional quiz result. Give everyone 10 seconds. Ask for a reason and a check. A high class score can hide repeated mistakes for one pupil. Ask how many drawings each pupil submitted, whether their drawing style was represented and how a pupil could challenge a lost point. Accept either decision with evidence.'
+'24–25 min • Give everyone 10 seconds, then take partner answers. Listen for an unfair pattern, a missing drawing style and a way to check it. Five errors are a clue, not proof. How many entries did each pupil make? Try drawings from more people and compare error rates. Super stretch • If humans create AI, can AI ever be completely free from human bias? Why?',
 ]
 let draft=[],ratings=[],showAnswer=false,sending=false
 const phase=()=>step<4?0:step<12?1:2
@@ -240,7 +240,7 @@ function explain(){
  case 4:return learningDemo()
  case 5:return title('Which label would you choose?')+`<div class="grid demo"><div class=sketch>${svg([[126,37,66,57,34,112,32,175,65,220,110,232,150,230,199,206,220,153,216,98,175,53,126,37],[125,38,136,15,159,8,178,15,156,35,125,38],[86,91,77,102],[65,132,61,152]])}</div><div class=stack><p>Food &nbsp; / &nbsp; Transport &nbsp; / &nbsp; Sport</p>${aside('Food. I drew an orange. My drawing and its label make one training example.','Show my label')}</div></div>`+promptBox('If every food drawing is an orange, how might the model recognise a banana?')
  case 7:return title('What have we taught our model?')+counts(first())+promptBox('If I draw an orange, which label might the model choose? Why?')+'<p>Now draw something new. We’ll keep these test pictures separate.</p>'
- case 9:return title('Why might the model get it wrong?')+scoreBox('First test',first(),tests())+grid(tile('Shape','An orange and a football can both look like a circle.'),tile('Training data','If most examples are footballs, what might happen?',1))+promptBox('How could we help our AI make better predictions?')
+ case 9:return title('Does our AI work equally well for everyone?')+scoreBox('First test',first(),tests())+grid(tile('Imagine this','Only my drawings were used to train the AI. Whose drawings might it recognise best?'),tile('AI bias','A pattern of unfair results that favours some people or puts others at a disadvantage.',1))+promptBox('Think, then tell a partner. Whose drawings would you add, and why?')
  case 12:return report()
  case 14:return title('When would you trust AI?')+grid(tile('Benefit','A practice quiz can give you feedback straight away.',1),tile('Risk','A system that counts goals could overlook a good goalkeeper.',2))+promptBox('I would let AI … because …<br>But a person should … because …')
  }
@@ -248,11 +248,11 @@ function explain(){
 function goalSlide(){
  const end=step===17, options=['Confident','Nearly there','Need help']
  const submitted=votes(17)
- if(end&&boardValue('stretch'))return '<div><span class=tag>Final stretch · Imagine this</span></div>'+title('95 out of 100 correct. Is that fair?')+
- '<p>In the drawing quiz, the AI makes five mistakes. All five cost the same pupil a point.</p>'+
- promptBox('Would you change who awards the points? Explain why and suggest one thing the school should check.')+
- '<p><b>Everyone</b> · Think for 10 seconds. Then tell your partner.</p>'+
- (key?`<div><button onclick="sync('stretch',{val:0})">← Back to confidence check</button></div>`:'<p>“I’d keep / change my choice because … I’d check …”</p>')
+ if(end&&boardValue('stretch'))return '<div><span class=tag>Final stretch · Imagine this</span></div>'+title('Could our AI be biased?')+
+ '<p>The AI marks 95 out of 100 drawings correctly. All five mistakes cost the same pupil a point.</p>'+
+ promptBox('What does bias mean? How could the drawings we used to train our AI have affected this pupil’s score?')+
+ '<p><b>Everyone</b> · Think for 10 seconds. Then tell your partner your answer and one way to reduce bias.</p>'+
+ (key?`<div><button onclick="sync('stretch',{val:0})">← Back to confidence check</button></div>`:'<p>“Bias means … Our AI might have … We could reduce bias by …”</p>')
  return title(question)+goals.map(([name,text],i)=>`<div class=goal>${tag(i)}<p>${text}</p>${!end?'':key?`<div class=summary>${options.map((o,j)=>`<span>${o} <b>${submitted.filter(x=>x.v[i]===j).length}</b></span>`).join('')}</div>`:`<div class=row>${options.map((o,j)=>`<button aria-pressed="${ratings[i]===j}" class="${ratings[i]===j?'on':''}" onclick="ratings[${i}]=${j};render()">${o}</button>`).join('')}</div>`}</div>`).join('')+(end?key?promptBox('Which example from today changed or strengthened your view?')+`<div><button class=purple onclick="sync('stretch',{val:1})">Reveal final stretch →</button></div>`:`<button class=purple ${goals.every((_,i)=>ratings[i]!==undefined)?'':'disabled'} onclick="send(ratings)">${submitted.length?'Update':'Send'} confidence</button>${submitted.length?'<p>✓ Response recorded</p>':''}`:'<p>Use your drawings as evidence when you decide.</p>')
 }
 const first=()=>data.filter(x=>x.t.startsWith('6-'))
@@ -395,7 +395,7 @@ function go(n){if(n===8&&[6,7].includes(step)&&!first().length)return say('Colle
 function note(){pop.innerHTML='<div class=stack><h2>'+titles[step]+'</h2><p>'+notes[step]+'</p><button onclick="pop.close()">Close</button></div>';pop.showModal()}
 function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>say('Use the browser full-screen option.'))}
 function support(){
- pop.innerHTML='<div class=stack><h2>Word help</h2><p><b>Data</b> — information, like our drawings.</p><p><b>Label</b> — a name for a group, like Food.</p><p><b>Training</b> — giving the model examples to learn from.</p><p><b>Prediction</b> — the model’s best guess.</p><button onclick="pop.close()">Back to my task</button></div>'
+ pop.innerHTML='<div class=stack><h2>Word help</h2><p><b>Data</b> — information, like our drawings.</p><p><b>Label</b> — a name for a group, like Food.</p><p><b>Training</b> — giving the model examples to learn from.</p><p><b>Prediction</b> — the model’s best guess.</p><p><b>Bias</b> — a pattern of results that treats some people unfairly.</p><button onclick="pop.close()">Back to my task</button></div>'
  pop.showModal()
 }
 function render(){
