@@ -1,18 +1,17 @@
-// Cloudflare Pages Function. Only the teacher can create or advance a room.
+// Cloudflare Pages Function. Anyone can create a room. Its private key controls that room.
 export async function onRequestPost({request:req,env}){
 const db=env.DB
 const json=x=>Response.json(x,{headers:{'Cache-Control':'no-store'}}),err=error=>json({error})
 if(req.method!=='POST'||!req.headers.get('content-type')?.includes('application/json')||+req.headers.get('content-length')>20000)return err('Invalid request')
-if(!db||!env.TEACHER_PASSWORD)return err('Configure DB and TEACHER_PASSWORD in Cloudflare Pages, then redeploy.')
+if(!db)return err('Configure the DB binding in Cloudflare Pages, then redeploy.')
 const raw=await req.text()
 if(raw.length>20000)return err('Try a simpler sketch')
 let body
 try{body=JSON.parse(raw)}catch{return err('Invalid request')}
 if(!body||typeof body!=='object')return err('Invalid request')
-const {op,code,key,id,step,val,task,password}=body,now=Date.now()
+const {op,code,key,id,step,val,task}=body,now=Date.now()
 const q=(s,...a)=>a.length?db.prepare(s).bind(...a):db.prepare(s)
 if(op==='create'){
-if(typeof password!=='string'||password!==env.TEACHER_PASSWORD)return err('Incorrect teacher password.')
 await db.batch([
 q('CREATE TABLE IF NOT EXISTS rooms (code TEXT PRIMARY KEY NOT NULL,secret TEXT NOT NULL,step INTEGER NOT NULL,expires INTEGER NOT NULL)'),
 q('CREATE TABLE IF NOT EXISTS entries (code TEXT NOT NULL,uid TEXT NOT NULL,task TEXT NOT NULL,val TEXT NOT NULL,PRIMARY KEY(code,uid,task))')

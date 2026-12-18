@@ -26,27 +26,19 @@ if(!r.ok)throw Error('Lesson service unavailable. Check the Pages deployment.')
 const x=await r.json();if(x.error)throw Error(x.error);return x}
 function home(){
 statusBox.innerHTML='<small>Digital literacy &nbsp; / &nbsp; 25 min</small>'
-stage.innerHTML=hero('')+`<section class="panel row spread"><form class=row id=form><h2>Join a lesson</h2><input id=pin aria-label="Room code" placeholder="123456" inputmode=numeric maxlength=6 required pattern="[0-9]{6}"><button class=lime>Join →</button></form>${joinOnly?'':'<button class=purple onclick="create()">Start as teacher →</button>'}</section>`
+stage.innerHTML=hero('')+`<section class="panel row spread"><form class=row id=form><h2>Join a lesson</h2><input id=pin aria-label="Room code" placeholder="123456" inputmode=numeric maxlength=6 required pattern="[0-9]{6}"><button class=lime>Join →</button></form>${joinOnly?'':'<button class=purple onclick="create(this)">Start as teacher →</button>'}</section>`
 $('form').onsubmit=e=>{e.preventDefault();location.href='/?room='+$('pin').value}
 }
-function create(){
-pop.innerHTML='<form class="stack" id="teacherLogin"><h2>Start a lesson</h2><label for="password">Teacher password</label><input type="password" style="width:100%;letter-spacing:normal" autocomplete="current-password" required id="password"><span role="alert" id="warning"></span><div class="row"><button type="button" onclick="pop.close()">Cancel</button><button class="lime" id="startRoom">Start lesson →</button></div></form>'
-pop.showModal()
-$('password').focus()
-$('teacherLogin').onsubmit=async event=>{
- event.preventDefault()
- $('startRoom').disabled=true
+async function create(button){
+ button.disabled=true
  try{
-  const x=await call('create',{password:$('password').value})
+  const x=await call('create')
   if(!x.key)throw Error('Unable to start a room.')
-  $('password').value=''
-  pop.close()
   sessionStorage.hostKey=key=x.key
   sessionStorage.room=code=x.code
   await sync()
- }catch(e){$('warning').textContent=e.message||'Unable to start a room. Check Cloudflare settings.'}
- finally{$('startRoom').disabled=false}
-}
+ }catch(e){say(e.message||'Unable to start a room. Check Cloudflare settings.')}
+ finally{button.disabled=false}
 }
 function leave(){if(key){delete sessionStorage.hostKey;delete sessionStorage.room}location.href=room?'/?join':'/'}
 async function sync(op='poll',more={}){

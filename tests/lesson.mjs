@@ -11,11 +11,15 @@ const DB={
  },
  batch(qs){return qs.map(q=>q.run())}
 }
-const env={DB,TEACHER_PASSWORD:crypto.randomUUID()}
+const env={DB}
 const call=async body=>(await onRequestPost({env,request:new Request('https://example.org/class-api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})})).json()
 test('room permissions, complete lesson sequence, submissions and deletion',async()=>{
- assert.ok((await call({op:'create'})).error)
- const {key,code}=await call({op:'create',password:env.TEACHER_PASSWORD})
+ const {key,code}=await call({op:'create'})
+ assert.ok(key)
+ const second=await call({op:'create'})
+ assert.notEqual(second.key,key)
+ assert.ok((await call({op:'go',id:crypto.randomUUID(),code,key:second.key,step:1})).error)
+ await call({op:'close',id:crypto.randomUUID(),code:second.code,key:second.key})
  assert.match(code,/^\d{6}$/)
  const teacher={key,code,id:crypto.randomUUID()}, pupil={code,id:crypto.randomUUID()}
  const send=(step,val)=>call({...pupil,op:'send',step,val})
